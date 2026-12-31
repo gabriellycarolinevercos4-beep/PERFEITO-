@@ -1,0 +1,2374 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MY LIFE — Vida Secreta</title>
+<style>
+  :root {
+    --bg: #0f0b0e;
+    --surface: #1a1418;
+    --surface-2: #241c21;
+    --surface-3: #31262d;
+    --text: #fbf4f6;
+    --muted: #b69fa8;
+    --border: rgba(248, 222, 232, 0.14);
+    --blue: #d98aa8;
+    --pearl: #f5e6ec;
+    --pearl-grad: linear-gradient(135deg, #f8e4ec 0%, #e4b6c8 48%, #c98aa4 100%);
+    --green: #69c99c;
+    --red: #e87a84;
+    --orange: #e6b89c;
+    --glass: rgba(34, 24, 30, 0.78);
+    --wa-bg: #140f13;
+    --wa-in: #271e24;
+    --wa-out: #5b3847;
+    --sms-in: #2a2026;
+    --sms-out: #c27896;
+  }
+  [data-theme="light"] {
+    --bg: #faf3f5;
+    --surface: #fffdfd;
+    --surface-2: #f7ecf0;
+    --surface-3: #efe0e6;
+    --text: #2c1e24;
+    --muted: #8a707b;
+    --border: rgba(180, 128, 148, 0.18);
+    --blue: #c87495;
+    --pearl: #ffffff;
+    --pearl-grad: linear-gradient(135deg, #ffffff 0%, #fae6ee 50%, #eccad8 100%);
+    --glass: rgba(255, 250, 252, 0.85);
+    --wa-bg: #f6edf0;
+    --wa-in: #ffffff;
+    --wa-out: #f5d8e4;
+    --sms-in: #efe1e7;
+    --sms-out: #c87495;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at top, #2a1d24 0%, #120d11 60%, #090608 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    overflow: hidden;
+  }
+  #stage {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #phone {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--bg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+  }
+  @media (min-width: 460px) {
+    #phone {
+      height: min(890px, 96vh);
+      height: min(890px, 96dvh);
+      border-radius: 44px;
+      border: 6px solid #2b2126;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.75), inset 0 0 0 1px rgba(255,255,255,0.16);
+    }
+  }
+  button, input, textarea, select { font-family: inherit; color: inherit; }
+  button { border: 0; background: none; cursor: pointer; }
+  svg { display: block; }
+
+  /* Dynamic Island & Status Bar */
+  .status-bar {
+    height: 38px; padding: 9px 20px 0; display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; font-weight: 600; flex-shrink: 0; z-index: 45; position: relative;
+  }
+  .status-bar.over-wall { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+  .dynamic-island {
+    position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+    width: 106px; height: 24px; border-radius: 99px; background: #000;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 7px;
+    pointer-events: none;
+  }
+  .dynamic-island::after {
+    content: ""; width: 8px; height: 8px; border-radius: 99px;
+    background: radial-gradient(circle at 35% 35%, #3a4a6e, #0a0a12);
+  }
+  .status-icons { display: flex; align-items: center; gap: 5px; }
+
+  /* Lockscreen */
+  .lockscreen {
+    position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center; padding: 54px 20px 26px;
+    background: linear-gradient(165deg, #e7c9d5 0%, #f7e4ea 36%, #cfa6b8 72%, #3a2630 100%);
+    background-size: cover; background-position: center; color: #fff;
+    transition: transform .32s cubic-bezier(.22,1,.36,1), opacity .28s ease;
+    cursor: pointer;
+  }
+  .lockscreen::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(44,26,35,0.18) 0%, rgba(44,26,35,0.06) 45%, rgba(30,16,24,0.48) 100%);
+    pointer-events: none;
+  }
+  .lock-top, .lock-bottom { position: relative; z-index: 2; text-align: center; width: 100%; }
+  .lock-date { font-size: 16px; font-weight: 600; opacity: .95; text-shadow: 0 1px 6px rgba(0,0,0,0.35); }
+  .lock-time { font-size: 74px; font-weight: 700; letter-spacing: -2px; line-height: 1.02; text-shadow: 0 4px 20px rgba(0,0,0,0.35); }
+  .lock-hint { font-size: 13px; font-weight: 600; opacity: .92; margin-bottom: 10px; text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
+  .lock-bar { width: 134px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.85); margin: 0 auto; }
+  .lock-notifs {
+    position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px;
+    width: 100%; margin: 16px 0 auto; max-height: 44%; overflow-y: auto;
+  }
+  .lock-card {
+    display: flex; gap: 10px; align-items: center; text-align: left;
+    padding: 10px 12px; border-radius: 18px;
+    background: rgba(255,255,255,0.78); color: #261920;
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.62); box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  }
+
+  /* Home Screen */
+  .home {
+    flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    background: linear-gradient(165deg, #e7c9d5 0%, #f5dde6 38%, #c296a8 74%, #2d1e26 100%);
+    background-size: cover; background-position: center;
+  }
+  .home::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(40,22,32,0.12), rgba(30,16,24,0.34));
+    pointer-events: none;
+  }
+  .home > * { position: relative; z-index: 2; }
+  .home-scroll {
+    flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+    padding: 6px 14px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .home-top { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 6px; flex-shrink: 0; }
+  .glass-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; color: #fff;
+    background: rgba(0,0,0,0.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .glass-circle {
+    width: 34px; height: 34px; border-radius: 99px; display: flex; align-items: center; justify-content: center;
+    color: #fff; background: rgba(0,0,0,0.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .page-dots { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 2px 0 4px; flex-shrink: 0; }
+  .page-dot {
+    width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.4); cursor: pointer;
+    transition: width .2s ease, background .2s ease;
+  }
+  .page-dot.active { width: 16px; background: #fff; }
+
+  /* Widgets */
+  .widgets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; flex-shrink: 0; }
+  .widget-card {
+    background: rgba(24,18,22,0.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; overflow: hidden;
+    height: 126px; display: flex; flex-direction: column; color: #fff; position: relative;
+  }
+  .widget-photo-bg {
+    flex: 1; background: linear-gradient(135deg, #4b313e, #b87c93 55%, #f5dce6);
+    background-size: cover; background-position: center; position: relative;
+    display: flex; align-items: flex-end; padding: 8px 10px;
+  }
+  .widget-caption { font-size: 10.5px; font-weight: 600; text-align: center; color: #fff; margin-top: 3px; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+  .clock-widget { padding: 8px; justify-content: space-between; align-items: center; background: rgba(20,15,18,0.88); }
+  .clock-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; }
+  .clock-chip {
+    font-size: 9.5px; font-weight: 700; padding: 3px 4px; border-radius: 7px;
+    background: rgba(255,255,255,0.14); color: #fff; text-align: center; white-space: nowrap;
+  }
+  .clock-chip:active { background: rgba(255,255,255,0.28); }
+  .weather-widget {
+    grid-column: span 2; border-radius: 20px; padding: 10px 14px; color: #fff;
+    background: linear-gradient(155deg, #c68fa6 0%, #a56e86 55%, #6e4557 100%);
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .weather-top { display: flex; justify-content: space-between; align-items: center; }
+  .weather-city { font-size: 13px; font-weight: 600; }
+  .weather-temp { font-size: 28px; font-weight: 300; line-height: 1; letter-spacing: -1px; margin-top: 1px; }
+  .weather-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; text-align: center; font-size: 10px; }
+
+  /* App Grid & Dock */
+  .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; padding: 2px 2px 6px; flex-shrink: 0; }
+  .app-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; position: relative; overflow: visible; }
+  .app-icon {
+    width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.24); position: relative; overflow: visible;
+  }
+  .app-icon svg { width: 30px; height: 30px; }
+  .app-label { font-size: 10.5px; font-weight: 500; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.65); white-space: nowrap; }
+  .badge {
+    position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
+    border-radius: 99px; background: #ff3b30; color: #fff; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; z-index: 6;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4); border: 1.5px solid rgba(0,0,0,0.15);
+  }
+  .dock-wrap {
+    flex-shrink: 0; position: relative; z-index: 20;
+    padding: 6px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .dock {
+    padding: 9px 12px; border-radius: 24px;
+    background: rgba(255,255,255,0.22); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.24);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+
+  /* App Shell */
+  .app-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); overflow: hidden; }
+  .app-view.force-light {
+    --bg: #faf3f5; --surface: #fffdfd; --surface-2: #f7ecf0; --surface-3: #efe0e6;
+    --text: #2c1e24; --muted: #8a707b; --border: rgba(180, 128, 148, 0.18); --blue: #c87495;
+    background: var(--bg); color: var(--text);
+  }
+  .app-header {
+    min-height: 46px; padding: 6px 12px; display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .app-header h2 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .icon-btn {
+    min-width: 32px; height: 32px; padding: 0 6px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    color: var(--blue); font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .icon-btn:active { background: var(--surface-2); }
+  .app-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .home-indicator {
+    height: 18px; display: flex; align-items: center; justify-content: center;
+    background: var(--surface); flex-shrink: 0; cursor: pointer;
+  }
+  .home-indicator::after { content: ""; width: 120px; height: 4px; border-radius: 99px; background: var(--muted); opacity: .55; }
+
+  /* Lists & Cards */
+  .card {
+    margin: 12px; padding: 14px; border-radius: 18px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .list-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border); cursor: pointer;
+  }
+  .list-row:active { background: var(--surface-2); }
+  .row-main { flex: 1; min-width: 0; }
+  .row-title { font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .row-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .row-meta { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+  .tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 6px; background: var(--surface-3); color: var(--muted); }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 999px; flex-shrink: 0;
+    background: linear-gradient(135deg, #c98aa4, #8d5c73);
+    color: #fff; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar.sm { width: 32px; height: 32px; font-size: 12px; }
+  .avatar.lg { width: 68px; height: 68px; font-size: 22px; }
+  .empty { padding: 40px 24px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+
+  /* Search & Tabs */
+  .search-wrap { padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .search-input {
+    flex: 1; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 10px; font-size: 13px; outline: none; color: var(--text);
+  }
+  .seg-tabs { display: flex; background: var(--surface-2); padding: 3px; border-radius: 10px; gap: 3px; margin: 8px 12px; flex-shrink: 0; }
+  .seg-tab { flex: 1; padding: 6px 8px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .seg-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.16); }
+  .filter-pills {
+    display: flex; gap: 6px; padding: 6px 12px 8px; background: var(--surface);
+    border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .filter-pill {
+    padding: 4px 11px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .filter-pill.active { background: var(--pearl-grad); color: #2b1a22; border-color: transparent; }
+
+  /* Chats (WhatsChat & SMS) */
+  .chat-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .wa-bg { background: var(--wa-bg); }
+  .sms-bg { background: var(--bg); }
+  .msg-row { display: flex; flex-direction: column; }
+  .msg-row.me { align-items: flex-end; }
+  .msg-row.them { align-items: flex-start; }
+  .bubble {
+    max-width: 82%; padding: 7px 11px; border-radius: 16px; font-size: 13.5px; line-height: 1.35;
+    cursor: pointer; word-break: break-word; position: relative;
+  }
+  .wa-bg .msg-row.them .bubble { background: var(--wa-in); border-top-left-radius: 4px; }
+  .wa-bg .msg-row.me .bubble { background: var(--wa-out); border-top-right-radius: 4px; }
+  .sms-bg .msg-row.them .bubble { background: var(--sms-in); border-top-left-radius: 4px; }
+  .sms-bg .msg-row.me .bubble { background: var(--sms-out); color: #fff; border-top-right-radius: 4px; }
+  .bubble-rp { font-style: italic; opacity: .9; }
+  .bubble-time { font-size: 10px; opacity: .62; margin-left: 8px; float: right; margin-top: 4px; }
+  .trace-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px 10px; margin-top: 2px; font-size: 12px; max-width: 84%; cursor: pointer;
+  }
+  .trace-title { font-weight: 700; font-size: 11.5px; color: var(--blue); margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+  .chat-composer {
+    padding: 7px 8px; background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .chat-input {
+    flex: 1; background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px;
+    padding: 8px 12px; font-size: 13.5px; outline: none; min-width: 0; color: var(--text);
+  }
+  .mode-pill {
+    padding: 6px 9px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .mode-pill.rp { background: rgba(217,138,168,0.25); color: #f6cfe0; border-color: rgba(217,138,168,0.5); }
+  .send-btn {
+    width: 34px; height: 34px; border-radius: 99px; background: var(--pearl-grad); color: #2b1a22;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .send-btn:disabled { opacity: .45; }
+  .blocked-bar {
+    display: flex; gap: 8px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border);
+  }
+  .chip-row {
+    display: flex; gap: 6px; overflow-x: auto; padding: 6px 8px;
+    background: var(--surface); border-top: 1px solid var(--border);
+    flex-shrink: 0; -webkit-overflow-scrolling: touch;
+  }
+  .quick-chip {
+    flex-shrink: 0; font-size: 11.5px; font-weight: 600; padding: 5px 10px;
+    border-radius: 99px; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); white-space: nowrap;
+  }
+  .quick-chip:active { background: var(--surface-3); }
+  mark { background: #ffd60a; color: #000; border-radius: 3px; padding: 0 2px; }
+
+  /* Instasnap & XTrends */
+  .stories-bar { display: flex; gap: 10px; padding: 10px 12px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 58px; flex-shrink: 0; font-size: 10.5px; color: var(--muted); }
+  .story-ring { padding: 2px; border-radius: 999px; background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+  .ig-post { background: var(--surface); border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .ig-head { display: flex; align-items: center; gap: 9px; padding: 9px 12px; }
+  .ig-media {
+    width: 100%; aspect-ratio: 4 / 5; background: linear-gradient(135deg, #3c2631, #7c4d63, #d19cb3);
+    display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center;
+    color: rgba(255,255,255,0.92); font-size: 14px; font-weight: 500; overflow: hidden;
+  }
+  .ig-media.has-img { padding: 0; background: #000; }
+  .ig-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ig-scene-box {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; width: 100%; padding: 20px; text-align: center;
+  }
+  .ig-scene-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.72);
+  }
+  .ig-upload-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px; background: var(--surface-2); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .ig-actions { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 4px; }
+  .ig-preview-box {
+    width: 100%; aspect-ratio: 4 / 5; max-height: 220px; border-radius: 14px;
+    background: var(--surface-2); border: 1px dashed var(--border); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    color: var(--muted); font-size: 12.5px;
+  }
+  .ig-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .x-metrics { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .x-metric-btn { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+  .x-metric-btn.liked { color: #ff2d55; }
+  .del-tiny {
+    width: 28px; height: 28px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--muted); flex-shrink: 0;
+  }
+  .del-tiny:active { background: rgba(232,122,132,0.16); color: var(--red); }
+  .bottom-nav {
+    height: 46px; display: flex; align-items: center; justify-content: space-around;
+    background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0; color: var(--muted);
+  }
+
+  /* Gallery & Contacts & Phone */
+  .gal-date { padding: 10px 12px 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding-bottom: 64px; }
+  .gal-cell {
+    aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); cursor: pointer;
+  }
+  .gal-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .float-pill {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 4px; border-radius: 99px;
+    background: rgba(34,24,30,0.82); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.18);
+  }
+  .float-pill button { padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; color: #f6e7ed; }
+  .float-pill button.active { background: var(--pearl-grad); color: #2b1a22; }
+  .alpha-index {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-size: 10px; line-height: 1.5; color: var(--blue); font-weight: 700; text-align: center; pointer-events: none;
+  }
+  .dial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 246px; margin: 12px auto 18px; }
+  .dial-key {
+    aspect-ratio: 1 / 1; border-radius: 99px; background: var(--surface-2);
+    font-size: 24px; font-weight: 500; display: flex; align-items: center; justify-content: center;
+  }
+  .dial-key:active { background: var(--surface-3); }
+
+  /* Calendar (Fixed no-zoom grid) */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .cal-dow { font-size: 10px; font-weight: 700; color: var(--muted); padding: 4px 0; letter-spacing: 0.3px; }
+  .cal-day {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 40px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    position: relative;
+    background: transparent;
+    color: var(--text);
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .cal-day:active { background: var(--surface-2); }
+  .cal-day.empty { background: transparent; pointer-events: none; }
+  .cal-day.today { border: 1.5px solid var(--blue); color: var(--blue); }
+  .cal-day.selected { background: var(--pearl-grad); color: #2b1a22; border: 0; font-weight: 800; }
+  .cal-dot {
+    width: 4px; height: 4px; border-radius: 99px; background: var(--blue);
+    position: absolute; bottom: 4px;
+  }
+  .cal-day.selected .cal-dot { background: #2b1a22; }
+  .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+  .cal-nav-title { font-size: 14.5px; font-weight: 700; }
+
+  /* Forms & Buttons */
+  .field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .field input, .field textarea, .field select {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 11px; font-size: 13.5px; color: var(--text); outline: none; width: 100%;
+  }
+  .btn-primary {
+    padding: 10px 14px; border-radius: 14px;
+    background: var(--pearl-grad); color: #2b1a22;
+    font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 4px 14px rgba(217, 138, 168, 0.25);
+    border: 1px solid rgba(255,255,255,0.45);
+  }
+  .btn-soft {
+    padding: 9px 12px; border-radius: 14px; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-danger {
+    padding: 9px 12px; border-radius: 14px; background: rgba(232,122,132,0.16); color: var(--red);
+    font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .api-status {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .api-status.ok { background: rgba(105,201,156,0.15); color: var(--green); }
+  .api-status.err { background: rgba(232,122,132,0.15); color: var(--red); }
+  .api-status.info { background: var(--surface-2); color: var(--muted); }
+
+  /* Wallet */
+  .wallet-hero {
+    margin: 12px; padding: 18px; border-radius: 24px; color: #2f1f26;
+    background: linear-gradient(135deg, #fff7fa 0%, #f5dce6 42%, #e4b6c8 85%, #d69db4 100%);
+    border: 1px solid rgba(255,255,255,0.75);
+    box-shadow: 0 14px 32px rgba(180,108,136,0.28), inset 0 1px 1px rgba(255,255,255,0.9);
+  }
+  .wallet-pass {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .wallet-tx-amt.in { color: var(--green); font-weight: 700; }
+  .wallet-tx-amt.out { color: var(--red); font-weight: 700; }
+
+  /* Calculator */
+  .calc-display {
+    padding: 28px 18px 12px; text-align: right; font-size: 48px; font-weight: 300;
+    letter-spacing: -1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px 16px 20px; }
+  .calc-btn {
+    aspect-ratio: 1/1; border-radius: 99px; font-size: 22px; font-weight: 500;
+    background: #333333; color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .calc-btn.fn { background: #a5a5a5; color: #000; }
+  .calc-btn.op { background: #d98aa8; color: #fff; }
+  .calc-btn.zero { grid-column: span 2; aspect-ratio: auto; justify-content: flex-start; padding-left: 26px; }
+
+  /* Safari */
+  .safari-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin: 10px 12px;
+  }
+  .safari-favs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 8px 12px; }
+  .safari-fav { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); cursor: pointer; }
+  .safari-fav-box {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: var(--text);
+  }
+
+  /* Modal, Banner & Toast */
+  .modal-back {
+    position: absolute; inset: 0; z-index: 80; background: rgba(0,0,0,0.52);
+    backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center;
+  }
+  .modal-sheet {
+    width: 100%; max-height: 86%; overflow-y: auto; background: var(--surface); color: var(--text);
+    border-top-left-radius: 26px; border-top-right-radius: 26px; padding: 18px 16px 24px;
+    border-top: 1px solid var(--border); box-shadow: 0 -10px 30px rgba(0,0,0,0.35);
+  }
+  .modal-sheet h3 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+  .banner {
+    position: absolute; top: 40px; left: 10px; right: 10px; z-index: 75;
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px;
+    background: rgba(255,250,252,0.92); color: #261920; cursor: pointer;
+    backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+  }
+  .banner-av-wrap { position: relative; flex-shrink: 0; }
+  .banner-app-badge {
+    position: absolute; right: -3px; bottom: -2px; width: 15px; height: 15px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; border: 1px solid #fff;
+  }
+  .banner-app-badge svg { width: 10px; height: 10px; }
+  .toast {
+    position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 95;
+    padding: 8px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+    background: rgba(24,18,22,0.92); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+<div id="stage"><div id="phone"></div></div>
+<script>
+// --- Global Crash Shield ---
+function showFatal(msg) {
+  const root = document.getElementById('phone') || document.body;
+  root.innerHTML = `<div style="padding:28px;color:#fff;background:#140e12;height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;font-family:-apple-system,sans-serif">
+    <div style="font-size:18px;font-weight:700">MY LIFE — Recuperação</div>
+    <div style="font-size:13px;color:#ffb4a9;background:#2a1216;padding:12px;border-radius:12px;word-break:break-word">${String(msg || 'Erro inesperado')}</div>
+    <button onclick="localStorage.removeItem('MYLIFE_STORE_V4');location.reload()" style="padding:12px;border-radius:12px;background:#d98aa8;color:#2b1a22;border:0;font-weight:700;cursor:pointer">Resetar dados locais</button>
+  </div>`;
+}
+window.onerror = (m) => { showFatal(m); return true; };
+window.onunhandledrejection = (e) => { showFatal(e?.reason?.message || e?.reason || 'Falha assíncrona'); };
+
+// --- Constants & SVG Icons (Zero UI Emojis) ---
+const STORE_KEY = 'MYLIFE_STORE_V4';
+const MODEL_CHAIN = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+const MAX_CHAT_MSGS = 15;
+
+const SVG = {
+  back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+  menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+  plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
+  send: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`,
+  rewind: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+  eye: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.3"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/></svg>`,
+  trash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`,
+  heart: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+  heartFill: `<svg width="19" height="19" viewBox="0 0 24 24" fill="#ff2d55" stroke="#ff2d55" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+  comment: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.6-4.7A8.4 8.4 0 1 1 21 11.5z"/></svg>`,
+  repost: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+  share: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>`,
+  download: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  upload: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+  copy: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  bookmark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+  spark: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>`,
+  image: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`,
+  check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`,
+  warn: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>`,
+  forward: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>`,
+  home: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/></svg>`,
+  phone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.6 1.8l-1.3 1.3a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 1.8-.6l3 .7a2 2 0 0 1 1.7 2z"/></svg>`,
+  mic: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>`,
+  pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  receipt: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>`
+};
+
+const APP_ICONS = {
+  wa: { label: 'WhatsChat', bg: 'linear-gradient(135deg,#34e86a,#15a34a)', svg: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a8.8 8.8 0 0 0-7.6 13.2L3 21l5-1.3A8.8 8.8 0 1 0 12 3zm4.8 12.2c-.2.6-1.2 1.1-1.7 1.1-.5.1-1 .1-3.1-.7-2.6-1-4.2-3.6-4.4-3.8-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3 0 .2 0 .8-.2 1.1z"/></svg>` },
+  ig: { label: 'Instasnap', bg: 'linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 65%,#4f5bd5)', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>` },
+  x: { label: 'XTrends', bg: '#0b0b0d', svg: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 3h3l-6.6 7.5L22.3 21h-6l-4.7-6.2L6.2 21h-3l7-8L2.7 3h6.2l4.3 5.7L18.2 3zm-1 16h1.7L7.9 4.8H6.1L17.2 19z"/></svg>` },
+  mail: { label: 'Mail', bg: 'linear-gradient(135deg,#ffffff,#e5e7eb)', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ea4335" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>` },
+  cal: { label: 'Calendário', bg: '#ffffff', svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="3" stroke="#d1d5db" stroke-width="1.5"/><path d="M3 9h18" stroke="#c87495" stroke-width="2"/><text x="12" y="17.5" text-anchor="middle" font-size="9" font-weight="800" fill="#2c1e24">31</text></svg>` },
+  notes: { label: 'Notas', bg: 'linear-gradient(180deg,#f5d8e4 0 28%,#fffdf9 28%)', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#9b828d" stroke-width="1.8" stroke-linecap="round"><path d="M6 11h12M6 15h12M6 19h8"/></svg>` },
+  settings: { label: 'Ajustes', bg: 'linear-gradient(135deg,#a19299,#54484e)', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-1.9 3.3-.2-.1a1.6 1.6 0 0 0-1.9.3l-.2.2h-3.8l-.1-.2a1.6 1.6 0 0 0-1.8-.3l-.2.1-1.9-3.3.1-.1a1.6 1.6 0 0 0 .3-1.8l-.1-.2v-3.8l.2-.1a1.6 1.6 0 0 0 .3-1.8l-.1-.2 1.9-3.3.2.1a1.6 1.6 0 0 0 1.8-.3l.2-.1h3.8l.1.2a1.6 1.6 0 0 0 1.8.3l.2-.1 1.9 3.3-.1.1a1.6 1.6 0 0 0-.3 1.8l.1.2v3.8l-.2.1z"/></svg>` },
+  phone: { label: 'Telefone', bg: 'linear-gradient(135deg,#34d058,#1e9e45)', svg: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M19.5 15.5l-2.6-.6a1.4 1.4 0 0 0-1.3.4l-1.2 1.2a12.5 12.5 0 0 1-5.9-5.9l1.2-1.2a1.4 1.4 0 0 0 .4-1.3l-.6-2.6a1.4 1.4 0 0 0-1.4-1.1H5.6a1.5 1.5 0 0 0-1.5 1.6A15.4 15.4 0 0 0 18.4 20a1.5 1.5 0 0 0 1.6-1.5v-1.6a1.4 1.4 0 0 0-1.1-1.4z"/></svg>` },
+  sms: { label: 'Mensagens', bg: 'linear-gradient(135deg,#4ae573,#28b94c)', svg: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4c-5 0-9 3.3-9 7.4 0 2.3 1.3 4.4 3.3 5.7L5.5 21l4-1.7c.8.2 1.6.3 2.5.3 5 0 9-3.3 9-7.4S17 4 12 4z"/></svg>` },
+  gal: { label: 'Fotos', bg: '#ffffff', svg: `<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2" fill="#f5b041" opacity=".88"/><circle cx="16.2" cy="9.5" r="3.2" fill="#f7dc6f" opacity=".88"/><circle cx="16.2" cy="14.5" r="3.2" fill="#52be80" opacity=".88"/><circle cx="12" cy="17" r="3.2" fill="#5dade2" opacity=".88"/><circle cx="7.8" cy="14.5" r="3.2" fill="#af7ac5" opacity=".88"/><circle cx="7.8" cy="9.5" r="3.2" fill="#ec7063" opacity=".88"/></svg>` },
+  contacts: { label: 'Contatos', bg: 'linear-gradient(135deg,#b69fa8,#6b5760)', svg: `<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.8-3.8 3.6-5.5 7-5.5s6.2 1.7 7 5.5z"/></svg>` },
+  wallet: { label: 'Carteira', bg: 'linear-gradient(135deg,#fff5f8,#e8b9cb 55%,#c4839d)', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#3c222d" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18"/><path d="M7 14.5h4.5"/></svg>` },
+  safari: { label: 'Safari', bg: 'linear-gradient(135deg,#4fc3f7,#1976d2)', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polygon points="10,10 16,8 14,14 8,16" fill="#fff" stroke="none"/></svg>` },
+  reminders: { label: 'Lembretes', bg: '#ffffff', svg: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="7" r="1.5" fill="#c87495" stroke="none"/><path d="M10 7h9" stroke="#d1d5db"/><circle cx="6" cy="12" r="1.5" fill="#e87a84" stroke="none"/><path d="M10 12h9" stroke="#d1d5db"/><circle cx="6" cy="17" r="1.5" fill="#e6b89c" stroke="none"/><path d="M10 17h9" stroke="#d1d5db"/></svg>` },
+  calc: { label: 'Calculadora', bg: '#221a1e', svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="16" rx="3" stroke="#fff" stroke-width="1.6"/><rect x="7.5" y="6.5" width="9" height="3.2" rx="1" fill="#b69fa8"/><circle cx="8.5" cy="13" r="1.2" fill="#fff"/><circle cx="12" cy="13" r="1.2" fill="#fff"/><circle cx="15.5" cy="13" r="1.2" fill="#d98aa8"/><circle cx="8.5" cy="16.8" r="1.2" fill="#fff"/><circle cx="12" cy="16.8" r="1.2" fill="#fff"/><circle cx="15.5" cy="16.8" r="1.2" fill="#d98aa8"/></svg>` }
+};
+
+// --- State & Storage Normalization ---
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const defaultWorldTime = () => ({ year: 2026, month: 12, day: 31, hour: 11, minute: 30 });
+function defaultWallet() {
+  return {
+    currency: 'R$',
+    balance: 1450.00,
+    hideBalance: false,
+    cards: [
+      { id: uid(), title: 'Cartão Pérola', subtitle: 'Débito / Principal', last4: '4821', limit: 0 },
+      { id: uid(), title: 'Black Velvet', subtitle: 'Crédito / Passe VIP', last4: '9042', limit: 5000 }
+    ],
+    transactions: [
+      { id: uid(), type: 'in', desc: 'Saldo inicial do universo', amount: 1450.00, time: '11:30', date: '31 de dezembro' }
+    ]
+  };
+}
+function defaultUniverse(name = 'Meu Universo', prompt = '', tone = 'Misto') {
+  return {
+    id: uid(), name, prompt, tone, created: false,
+    worldTime: defaultWorldTime(), mailLimit: 15, lockWallpaper: '',
+    autoEvents: false, vibrateOnNotif: true, lastAutoHookAt: 0,
+    lastReactionContact: '', recentReactions: [],
+    wallet: defaultWallet(),
+    user: { name: 'Protagonista', handle: '@voce', bio: '', avatar: '' },
+    chats: [], sms: [], calls: [], mails: [], posts: [], tweets: [], photos: [], contacts: [], notes: [], events: [], notifs: [], safariArticles: []
+  };
+}
+function normalizeUniverse(u) {
+  const base = defaultUniverse(u?.name || 'Meu Universo', u?.prompt || '', u?.tone || 'Misto');
+  const out = Object.assign(base, u || {});
+  out.worldTime = Object.assign(defaultWorldTime(), out.worldTime || {});
+  out.user = Object.assign({ name: 'Protagonista', handle: '@voce', bio: '', avatar: '' }, out.user || {});
+  const dw = defaultWallet();
+  out.wallet = Object.assign(dw, out.wallet || {});
+  out.wallet.balance = Number.isFinite(Number(out.wallet.balance)) ? Number(out.wallet.balance) : 1450;
+  out.wallet.currency = out.wallet.currency === 'US$' ? 'US$' : 'R$';
+  out.wallet.hideBalance = Boolean(out.wallet.hideBalance);
+  if (!Array.isArray(out.wallet.cards) || !out.wallet.cards.length) out.wallet.cards = dw.cards;
+  if (!Array.isArray(out.wallet.transactions)) out.wallet.transactions = dw.transactions;
+  out.lastReactionContact = String(out.lastReactionContact || '');
+  out.recentReactions = Array.isArray(out.recentReactions) ? out.recentReactions.slice(-8) : [];
+  ['chats','sms','calls','mails','posts','tweets','photos','contacts','notes','events','notifs','safariArticles'].forEach(k => {
+    if (!Array.isArray(out[k])) out[k] = [];
+  });
+  out.mailLimit = Math.max(5, Math.min(100, parseInt(out.mailLimit, 10) || 15));
+  out.autoEvents = Boolean(out.autoEvents);
+  out.vibrateOnNotif = out.vibrateOnNotif !== false;
+  return out;
+}
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) throw new Error('empty');
+    const parsed = JSON.parse(raw);
+    const universes = Array.isArray(parsed.universes) && parsed.universes.length
+      ? parsed.universes.map(normalizeUniverse) : [defaultUniverse()];
+    const activeId = universes.some(u => u.id === parsed.activeId) ? parsed.activeId : universes[0].id;
+    return {
+      apiKey: String(parsed.apiKey || ''),
+      theme: parsed.theme === 'light' ? 'light' : 'dark',
+      activeId, universes
+    };
+  } catch (_) {
+    const u = defaultUniverse();
+    return { apiKey: '', theme: 'dark', activeId: u.id, universes: [u] };
+  }
+}
+const STORE = loadStore();
+const U = () => STORE.universes.find(x => x.id === STORE.activeId) || STORE.universes[0];
+function save(silent = false) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); }
+  catch (_) { if (!silent) showToast('Armazenamento cheio.'); }
+}
+
+const ui = {
+  locked: true, homePage: 0, app: null, chatId: null, chatMode: 'msg',
+  listSearch: '', inChatSearch: '', showInChatSearch: false,
+  chatFilter: 'all',
+  calViewYear: null, calViewMonth: null, calSelectedDay: null,
+  contactsSearch: '', phoneTab: 'recents', xTab: 'forYou', galTab: 'lib',
+  mailFolder: 'inbox', activeMailId: null, dialNum: '',
+  calcVal: '0', calcPrev: null, calcOp: null, calcFresh: true,
+  safariQuery: '',
+  modal: null, banner: null, toast: '',
+  showKey: false, apiStatus: null, loading: false,
+  uniLoading: false, uniError: '', uniStepLabel: '', reqSeq: 0,
+  draftPostImg: '',
+  backupIncludeKey: false
+};
+let _toastTimer = null, _bannerTimer = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function fmtTime(wt) {
+  return `${String(wt.hour).padStart(2,'0')}:${String(wt.minute).padStart(2,'0')}`;
+}
+function fmtDate(wt) {
+  const months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  return `${wt.day} de ${months[(wt.month - 1) % 12]}`;
+}
+function daysInMonth(year, month) {
+  return new Date(year, month, 0).getDate();
+}
+function dateKey(year, month, day) {
+  return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+}
+function advanceWorldTime(mins) {
+  const wt = U().worldTime;
+  let total = wt.minute + mins;
+  wt.minute = ((total % 60) + 60) % 60;
+  let h = wt.hour + Math.floor(total / 60);
+  while (h >= 24) {
+    h -= 24;
+    wt.day++;
+    const dim = daysInMonth(wt.year, wt.month);
+    if (wt.day > dim) {
+      wt.day = 1;
+      wt.month++;
+      if (wt.month > 12) { wt.month = 1; wt.year++; }
+    }
+  }
+  wt.hour = ((h % 24) + 24) % 24;
+  if (ui.app === 'cal') ui.calSelectedDay = dateKey(wt.year, wt.month, wt.day);
+  save(true);
+}
+function advanceToNextDay() {
+  const wt = U().worldTime;
+  wt.day += 1;
+  const dim = daysInMonth(wt.year, wt.month);
+  if (wt.day > dim) {
+    wt.day = 1;
+    wt.month += 1;
+    if (wt.month > 12) {
+      wt.month = 1;
+      wt.year += 1;
+    }
+  }
+  wt.hour = 6;
+  wt.minute = 0;
+  ui.calViewYear = wt.year;
+  ui.calViewMonth = wt.month;
+  ui.calSelectedDay = dateKey(wt.year, wt.month, wt.day);
+  save(true);
+  render();
+  showToast(`Novo dia: ${fmtDate(wt)}, 06:00`);
+}
+function showToast(msg) {
+  ui.toast = msg; render();
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => { ui.toast = ''; render(); }, 2800);
+}
+function pushBanner(app, title, body, target = null, avatarName = '') {
+  const u = U(), time = fmtTime(u.worldTime);
+  ui.banner = { app, title, body, target, time, avatarName: avatarName || title };
+  u.notifs.unshift({ id: uid(), app, title, body, time, target });
+  if (u.notifs.length > 8) u.notifs = u.notifs.slice(0, 8);
+  if (u.vibrateOnNotif && navigator.vibrate) { try { navigator.vibrate(28); } catch (_) {} }
+  save(true); render();
+  clearTimeout(_bannerTimer);
+  _bannerTimer = setTimeout(() => { ui.banner = null; render(); }, 5000);
+}
+function applyRetention(chat) {
+  if (chat.msgs.length > MAX_CHAT_MSGS) {
+    chat.msgs = chat.msgs.slice(-MAX_CHAT_MSGS);
+    showToast('Mensagens mais antigas removidas (limite: 15).');
+  }
+}
+function applyMailLimit() {
+  const u = U(), lim = u.mailLimit || 15;
+  ['inbox','sent'].forEach(f => {
+    const items = u.mails.filter(m => m.folder === f);
+    if (items.length > lim) {
+      const keepIds = new Set(items.slice(0, lim).map(m => m.id));
+      u.mails = u.mails.filter(m => m.folder !== f || keepIds.has(m.id));
+    }
+  });
+}
+
+// --- Avatar, Wallpaper & Post Image Helpers ---
+function findAvatarByName(name) {
+  const u = U(), n = String(name || '').trim().toLowerCase();
+  if (!n) return '';
+  if (u.user.name.toLowerCase() === n && u.user.avatar) return u.user.avatar;
+  const ct = u.contacts.find(c => c.name.toLowerCase() === n);
+  return ct?.avatar || '';
+}
+function avatarHTML(name, sizeClass = '', customUrl = '') {
+  const url = customUrl || findAvatarByName(name);
+  const init = esc(String(name || '?').trim().slice(0, 2).toUpperCase());
+  const cls = `avatar${sizeClass ? ' ' + sizeClass : ''}`;
+  return url ? `<div class="${cls}"><img src="${url}" alt="${init}"></div>` : `<div class="${cls}">${init}</div>`;
+}
+function compressImageFile(file, maxSize, quality, cb) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.width || 1, h = img.height || 1;
+        if (w > maxSize || h > maxSize) {
+          if (w >= h) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else { w = Math.round(w * maxSize / h); h = maxSize; }
+        }
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL('image/jpeg', quality));
+      } catch (_) { showToast('Erro ao processar imagem.'); }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function openFilePicker(cb) {
+  let inp = document.getElementById('ml-file');
+  if (!inp) { inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'ml-file'; inp.style.display = 'none'; document.body.appendChild(inp); }
+  inp.onchange = (e) => { const f = e.target.files?.[0]; if (f) cb(f); };
+  inp.value = ''; inp.click();
+}
+function pickLockWallpaper() {
+  openFilePicker(f => compressImageFile(f, 900, 0.75, url => { U().lockWallpaper = url; save(); render(); showToast('Wallpaper salvo.'); }));
+}
+function pickContactAvatar(contactId) {
+  openFilePicker(f => compressImageFile(f, 300, 0.8, url => {
+    if (contactId === '__USER__') U().user.avatar = url;
+    else { const c = U().contacts.find(x => x.id === contactId); if (c) c.avatar = url; }
+    save(); render(); showToast('Foto atualizada.');
+  }));
+}
+function pickDraftPostImage() {
+  openFilePicker(f => compressImageFile(f, 800, 0.78, url => {
+    const placeVal = document.getElementById('ig-pl')?.value;
+    const capVal = document.getElementById('ig-cap')?.value;
+    const saveGal = document.getElementById('ig-save-gal')?.checked;
+    ui.draftPostImg = url;
+    if (ui.modal && ui.modal.type === 'newPost') {
+      ui.modal.place = placeVal;
+      ui.modal.caption = capVal;
+      ui.modal.saveToGal = saveGal;
+    }
+    render();
+  }));
+}
+function publishInstaPost() {
+  const cap = (document.getElementById('ig-cap')?.value || '').trim();
+  const place = (document.getElementById('ig-pl')?.value || '').trim() || 'Local';
+  const saveToGal = Boolean(document.getElementById('ig-save-gal')?.checked);
+  const image = ui.draftPostImg || '';
+  if (!cap && !image) { showToast('Adicione uma foto ou legenda.'); return; }
+  const u = U();
+  u.posts.unshift({ id: uid(), author: u.user.name, place, scene: '', caption: cap, image, likes: 1, liked: false, isOwn: true });
+  if (image && saveToGal) {
+    u.photos.unshift({ id: uid(), url: image, caption: cap, date: fmtDate(u.worldTime) });
+  }
+  ui.draftPostImg = '';
+  ui.modal = null;
+  save(); render();
+  showToast('Post publicado no Instasnap.');
+}
+function deleteInstaPost(postId) {
+  const u = U();
+  u.posts = u.posts.filter(p => p.id !== postId);
+  save(); render();
+  showToast('Post removido.');
+}
+function deleteTweet(tweetId) {
+  const u = U();
+  u.tweets = u.tweets.filter(t => t.id !== tweetId);
+  save(); render();
+  showToast('Publicação removida.');
+}
+function attachPhotoToPost(postId) {
+  openFilePicker(f => compressImageFile(f, 800, 0.78, url => {
+    const u = U(), p = u.posts.find(x => x.id === postId);
+    if (!p) return;
+    p.image = url;
+    u.photos.unshift({ id: uid(), url, caption: p.caption || p.scene || '', date: fmtDate(u.worldTime) });
+    save(); render();
+    showToast('Foto anexada ao post e salva na Galeria.');
+  }));
+}
+
+// --- Gemini API with Retry/Backoff, Fallback Chain & Tolerant JSON Parser ---
+function repairAndParseJSON(raw) {
+  let s = String(raw || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/,'').trim();
+  const start = s.search(/[\{\[]/);
+  if (start > 0) s = s.slice(start);
+  try { return JSON.parse(s); } catch (_) {}
+  let inStr = false, escCh = false;
+  const stack = [];
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (escCh) { escCh = false; continue; }
+    if (ch === '\\') { escCh = true; continue; }
+    if (ch === '"') { inStr = !inStr; continue; }
+    if (!inStr) {
+      if (ch === '{') stack.push('}');
+      else if (ch === '[') stack.push(']');
+      else if (ch === '}' || ch === ']') stack.pop();
+    }
+  }
+  let fixed = s.replace(/,\s*$/, '');
+  if (inStr) fixed += '"';
+  while (stack.length) fixed += stack.pop();
+  return JSON.parse(fixed);
+}
+async function callGemini(systemText, userText, maxTokens = 450, jsonMode = false) {
+  const key = STORE.apiKey.trim();
+  if (!key) throw new Error('Chave da API Gemini não configurada em Ajustes.');
+  let lastErr = null;
+  for (const model of MODEL_CHAIN) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemText }] },
+            contents: [{ role: 'user', parts: [{ text: userText }] }],
+            generationConfig: Object.assign({ maxOutputTokens: maxTokens, temperature: 0.85 }, jsonMode ? { responseMimeType: 'application/json' } : {})
+          })
+        });
+        if (res.status === 503 || res.status === 429) {
+          lastErr = new Error(`API ${res.status}: alta demanda temporária.`);
+          await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+          continue;
+        }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!txt) throw new Error('Resposta vazia da IA.');
+        return txt;
+      } catch (e) {
+        lastErr = e;
+        if (!/503|429/.test(String(e.message))) break;
+      }
+    }
+  }
+  throw lastErr || new Error('Não foi possível contatar a API Gemini.');
+}
+function contextSnippet() {
+  const u = U();
+  const toneGuide = u.tone === 'Mistério / Investigação' ? 'Clima tenso, segredos e reviravoltas.'
+    : u.tone === 'Vida / Historinha' ? 'Clima leve, cotidiano, romance e carreira.' : 'Equilíbrio entre cotidiano, drama e mistério.';
+  const chars = u.contacts.slice(0, 10).map(c => `${c.name}${c.memory ? ` (${c.memory.slice(0,60)})` : ''}`).join('; ');
+  return `Universo: ${u.name} | Tom: ${u.tone} (${toneGuide}) | Data/Hora: ${fmtDate(u.worldTime)} ${fmtTime(u.worldTime)} | Protagonista: ${u.user.name} | Personagens: ${chars || 'nenhum ainda'} | Premissa: ${u.prompt.slice(0, 420)}`;
+}
+
+// --- AI Generators ---
+async function generateInstaPostAI() {
+  if (!STORE.apiKey.trim()) { showToast('Configure a chave da API em Ajustes.'); return; }
+  ui.loading = true; render();
+  try {
+    const u = U();
+    const raw = await callGemini(
+      `Retorne APENAS JSON: {"author":"","place":"","scene":"","caption":""}`,
+      `${contextSnippet()}\nCrie 1 novo post realista para o Instasnap de um personagem ou perfil do universo (diferente de ${u.user.name}). Em "scene", descreva a foto sugerida em poucas palavras (ex.: "foto no restaurante sorrindo à noite") para o usuário poder anexar depois.`,
+      220, true
+    );
+    const d = repairAndParseJSON(raw);
+    const post = {
+      id: uid(),
+      author: String(d.author || u.contacts[0]?.name || 'Perfil').slice(0, 40),
+      place: String(d.place || 'Cidade').slice(0, 40),
+      scene: String(d.scene || 'Foto espontânea do momento').slice(0, 140),
+      caption: String(d.caption || '').slice(0, 240),
+      image: '',
+      likes: Math.floor(Math.random() * 520) + 25,
+      liked: false
+    };
+    u.posts.unshift(post);
+    save(); ui.loading = false; render();
+    showToast(`Novo post de ${post.author} no Instasnap.`);
+  } catch (e) { ui.loading = false; render(); showToast(e.message); }
+}
+async function generateXNewsAI() {
+  if (!STORE.apiKey.trim()) { showToast('Configure a chave da API em Ajustes.'); return; }
+  ui.loading = true; render();
+  try {
+    const u = U();
+    const raw = await callGemini(
+      `Retorne APENAS JSON: {"items":[{"author":"","handle":"@...","text":"","category":"trending|news|following"}]}`,
+      `${contextSnippet()}\nGere 2 notícias, fofocas, tendências de mídia ou assuntos relevantes a este universo (portais, colunas, páginas de notícias — não apenas frases soltas de contatos pessoais).`,
+      340, true
+    );
+    const d = repairAndParseJSON(raw);
+    const t = fmtTime(u.worldTime);
+    (Array.isArray(d.items) ? d.items : []).slice(0, 3).forEach(tw => {
+      u.tweets.unshift({
+        id: uid(),
+        author: String(tw.author || 'Portal News').slice(0, 36),
+        handle: String(tw.handle || '@portalnews').slice(0, 24),
+        text: String(tw.text || '').slice(0, 280),
+        category: ['trending','news','following'].includes(tw.category) ? tw.category : 'trending',
+        time: t,
+        likes: Math.floor(Math.random() * 2400) + 120,
+        rts: Math.floor(Math.random() * 380) + 20,
+        replies: Math.floor(Math.random() * 90) + 5,
+        views: Math.floor(Math.random() * 48000) + 2000,
+        liked: false
+      });
+    });
+    save(); ui.loading = false; render();
+    showToast('Feed do XTrends atualizado.');
+  } catch (e) { ui.loading = false; render(); showToast(e.message); }
+}
+async function searchSafariAI() {
+  const q = (ui.safariQuery || '').trim();
+  if (!q) { showToast('Digite algo para pesquisar.'); return; }
+  if (!STORE.apiKey.trim()) { showToast('Configure a chave da API em Ajustes.'); return; }
+  ui.loading = true; render();
+  try {
+    const u = U();
+    const raw = await callGemini(
+      `Retorne APENAS JSON: {"title":"","source":"","summary":""}`,
+      `${contextSnippet()}\nO usuário pesquisou no Safari do universo por: "${q}". Gere 1 artigo/notícia curta e realista (max 120 palavras) coerente com este universo.`,
+      280, true
+    );
+    const d = repairAndParseJSON(raw);
+    u.safariArticles.unshift({
+      id: uid(),
+      query: q,
+      title: String(d.title || q).slice(0, 70),
+      source: String(d.source || 'Portal do Universo').slice(0, 36),
+      summary: String(d.summary || '').slice(0, 600),
+      time: fmtTime(u.worldTime)
+    });
+    if (u.safariArticles.length > 8) u.safariArticles = u.safariArticles.slice(0, 8);
+    ui.safariQuery = '';
+    save(); ui.loading = false; render();
+  } catch (e) { ui.loading = false; render(); showToast(e.message); }
+}
+
+// --- Settings Key Actions ---
+function saveApiKey() {
+  const el = document.getElementById('api-key-inp');
+  STORE.apiKey = (el?.value || '').trim();
+  save();
+  ui.apiStatus = STORE.apiKey ? { ok: true, msg: 'Chave salva. Clique em Testar chave para validar.' } : { ok: false, msg: 'Chave removida.' };
+  render();
+}
+async function testApiKey() {
+  const el = document.getElementById('api-key-inp');
+  if (el) STORE.apiKey = el.value.trim();
+  if (!STORE.apiKey) { ui.apiStatus = { ok: false, msg: 'Cole uma chave antes de testar.' }; render(); return; }
+  ui.apiStatus = { ok: null, msg: 'Testando chave...' }; render();
+  try {
+    await callGemini('Responda apenas OK.', 'Teste', 8, false);
+    save();
+    ui.apiStatus = { ok: true, msg: 'Chave funcionando perfeitamente.' };
+  } catch (e) {
+    ui.apiStatus = { ok: false, msg: `Erro: ${e.message}` };
+  }
+  render();
+}
+
+// --- Backup Export / Import (JSON File + Clipboard/Text Modal) ---
+function buildBackupPayload(scope = 'all', includeKey = false) {
+  const payload = {
+    app: 'MY_LIFE',
+    version: 4,
+    exportedAt: new Date().toISOString(),
+    scope,
+    theme: STORE.theme
+  };
+  if (scope === 'active') {
+    payload.universes = [U()];
+    payload.activeId = U().id;
+  } else {
+    payload.universes = STORE.universes;
+    payload.activeId = STORE.activeId;
+  }
+  if (includeKey && STORE.apiKey) payload.apiKey = STORE.apiKey;
+  return payload;
+}
+function triggerJsonDownload(obj, filename) {
+  try {
+    const json = JSON.stringify(obj, null, 2);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+function exportBackupFile(scope = 'all') {
+  const u = U();
+  const slug = String(u.name || 'universo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28) || 'universo';
+  const day = new Date().toISOString().slice(0, 10);
+  const filename = scope === 'active' ? `mylife-${slug}-${day}.json` : `mylife-backup-completo-${day}.json`;
+  const payload = buildBackupPayload(scope, ui.backupIncludeKey);
+  const ok = triggerJsonDownload(payload, filename);
+  if (ok) showToast(scope === 'active' ? 'Backup do universo exportado.' : 'Backup completo exportado.');
+  else showToast('Falha ao baixar. Use Copiar / Colar Backup.');
+}
+function openBackupTextModal(mode = 'export', scope = 'all') {
+  const text = mode === 'export' ? JSON.stringify(buildBackupPayload(scope, ui.backupIncludeKey), null, 2) : '';
+  ui.modal = { type: 'backupText', mode, scope, text };
+  render();
+}
+function copyBackupTextFromModal() {
+  const ta = document.getElementById('backup-json-ta');
+  if (!ta) return;
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  try {
+    const ok = document.execCommand('copy');
+    showToast(ok ? 'Backup JSON copiado.' : 'Selecione o texto e copie manualmente.');
+  } catch (_) {
+    showToast('Selecione o texto e copie manualmente.');
+  }
+}
+function parseAndValidateBackup(rawText) {
+  let parsed;
+  try { parsed = JSON.parse(String(rawText || '').trim()); }
+  catch (_) { throw new Error('Arquivo ou texto JSON inválido.'); }
+  let rawUniverses = [];
+  if (Array.isArray(parsed)) rawUniverses = parsed;
+  else if (Array.isArray(parsed?.universes)) rawUniverses = parsed.universes;
+  else if (parsed && typeof parsed === 'object' && parsed.name && (parsed.chats || parsed.contacts || parsed.worldTime)) rawUniverses = [parsed];
+  if (!rawUniverses.length) throw new Error('Nenhum universo válido encontrado no backup.');
+  return {
+    universes: rawUniverses.map(normalizeUniverse),
+    theme: parsed?.theme === 'light' || parsed?.theme === 'dark' ? parsed.theme : null,
+    apiKey: typeof parsed?.apiKey === 'string' && parsed.apiKey.trim() ? parsed.apiKey.trim() : '',
+    activeId: parsed?.activeId || ''
+  };
+}
+function applyImportedBackup(data, replaceAll = false) {
+  if (replaceAll) {
+    STORE.universes = data.universes.map(u => normalizeUniverse(u));
+    const found = STORE.universes.find(u => u.id === data.activeId);
+    STORE.activeId = found ? found.id : STORE.universes[0].id;
+  } else {
+    const existingIds = new Set(STORE.universes.map(u => u.id));
+    let added = 0;
+    data.universes.forEach(rawU => {
+      const nu = normalizeUniverse(rawU);
+      if (existingIds.has(nu.id)) {
+        nu.id = uid();
+        nu.name = `${nu.name} (Importado)`;
+      }
+      existingIds.add(nu.id);
+      STORE.universes.push(nu);
+      if (added === 0) STORE.activeId = nu.id;
+      added++;
+    });
+  }
+  if (data.theme) STORE.theme = data.theme;
+  if (data.apiKey && !STORE.apiKey) STORE.apiKey = data.apiKey;
+  save();
+  ui.modal = null;
+  ui.app = 'settings';
+  render();
+  showToast(replaceAll ? 'Backup restaurado (tudo substituído).' : `${data.universes.length} universo(s) importado(s).`);
+}
+function openBackupFilePicker() {
+  let inp = document.getElementById('ml-backup-file');
+  if (!inp) {
+    inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = '.json,application/json';
+    inp.id = 'ml-backup-file';
+    inp.style.display = 'none';
+    document.body.appendChild(inp);
+  }
+  inp.onchange = (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = parseAndValidateBackup(reader.result);
+        ui.modal = { type: 'confirmImport', data };
+        render();
+      } catch (err) {
+        showToast(err.message || 'Erro ao ler o backup.');
+      }
+    };
+    reader.onerror = () => showToast('Não foi possível ler o arquivo.');
+    reader.readAsText(f, 'utf-8');
+  };
+  inp.value = '';
+  inp.click();
+}
+function importBackupFromModalText() {
+  const ta = document.getElementById('backup-json-ta');
+  try {
+    const data = parseAndValidateBackup(ta?.value || '');
+    ui.modal = { type: 'confirmImport', data };
+    render();
+  } catch (err) {
+    showToast(err.message || 'JSON inválido.');
+  }
+}
+
+// --- Universe Creation (2-Step Resilient) ---
+async function expandUniversePrompt() {
+  const name = document.getElementById('mu-name')?.value?.trim() || 'Novo Universo';
+  const tone = document.getElementById('mu-tone')?.value || 'Misto';
+  const idea = document.getElementById('mu-prompt')?.value?.trim() || name;
+  if (!idea) { ui.uniError = 'Escreva pelo menos 1 frase.'; render(); return; }
+  ui.uniLoading = true; ui.uniError = ''; ui.uniStepLabel = 'Expandindo com IA...'; render();
+  try {
+    const text = await callGemini(
+      'Você é roteirista de simulador de vida social/RPG em pt-BR. Expanda a ideia em uma premissa rica e enxuta (max 240 palavras) com protagonista, 4 a 6 personagens distintos e conflito inicial.',
+      `Universo: ${name} | Tom: ${tone}\nIdeia: ${idea}`, 460, false
+    );
+    ui.uniLoading = false; ui.uniStepLabel = ''; render();
+    setTimeout(() => { const p = document.getElementById('mu-prompt'); if (p) p.value = text; }, 20);
+  } catch (e) { ui.uniLoading = false; ui.uniStepLabel = ''; ui.uniError = e.message; render(); }
+}
+async function createUniverseSubmit() {
+  const name = document.getElementById('mu-name')?.value?.trim() || 'Meu Universo';
+  const tone = document.getElementById('mu-tone')?.value || 'Misto';
+  const prompt = document.getElementById('mu-prompt')?.value?.trim() || '';
+  if (!prompt) { ui.uniError = 'Descreva a premissa ou use Expandir com IA.'; render(); return; }
+  ui.uniLoading = true; ui.uniError = ''; ui.uniStepLabel = 'Etapa 1/2: Criando elenco...'; render();
+  try {
+    const nu = defaultUniverse(name, prompt, tone);
+    nu.created = true;
+    const raw1 = await callGemini(
+      `Retorne APENAS JSON compacto: {"userName":"","userHandle":"@...","contacts":[{"name":"","phone":"","memory":""}]}`,
+      `Universo: ${name} | Tom: ${tone}\nPremissa: ${prompt.slice(0, 1400)}\nCrie a protagonista e até 8 personagens principais com memória curta (max 80 chars).`,
+      680, true
+    );
+    const d1 = repairAndParseJSON(raw1);
+    if (d1.userName) nu.user.name = String(d1.userName).slice(0, 40);
+    if (d1.userHandle) nu.user.handle = String(d1.userHandle).slice(0, 24);
+    (Array.isArray(d1.contacts) ? d1.contacts : []).slice(0, 10).forEach(c => {
+      if (c?.name) nu.contacts.push({ id: uid(), name: String(c.name).slice(0, 40), phone: String(c.phone || 'Privado'), memory: String(c.memory || '').slice(0, 160), unsaved: false, avatar: '' });
+    });
+
+    ui.uniStepLabel = 'Etapa 2/2: Populando apps...'; render();
+    const namesList = nu.contacts.map(c => c.name).join(', ');
+    const raw2 = await callGemini(
+      `Retorne APENAS JSON compacto: {"wa":[{"from":"","text":""}],"sms":[{"from":"","text":""}],"tweets":[{"author":"","handle":"@...","text":"","category":"trending|news"}],"posts":[{"author":"","place":"","scene":"","caption":""}],"mails":[{"from":"","subject":"","body":""}]}`,
+      `Universo: ${name} | Tom: ${tone} | Protagonista: ${nu.user.name} | Elenco: ${namesList}\nPara uma abertura fluida e sem sobrecarga, gere APENAS: 1 ou 2 msgs naturais (WhatsChat/SMS), 1 e-mail, 2 notícias/fofocas de mídia/portais no XTrends (não apenas frases de contatos) e 1 post no Instasnap (incluindo "scene" com a descrição da foto sugerida).`,
+      720, true
+    );
+    const d2 = repairAndParseJSON(raw2);
+    const t = fmtTime(nu.worldTime);
+    const ensureCt = (n) => {
+      let c = nu.contacts.find(x => x.name.toLowerCase() === String(n || '').toLowerCase());
+      if (!c) { c = { id: uid(), name: String(n || 'Desconhecido'), phone: 'Privado', memory: '', unsaved: true, avatar: '' }; nu.contacts.push(c); }
+      return c;
+    };
+    (d2.wa || []).forEach(m => {
+      const ct = ensureCt(m.from);
+      let ch = nu.chats.find(x => x.contactId === ct.id);
+      if (!ch) { ch = { id: uid(), contactId: ct.id, name: ct.name, msgs: [], unread: 0, blocked: false }; nu.chats.push(ch); }
+      ch.msgs.push({ id: uid(), me: false, text: String(m.text || ''), time: t });
+      ch.unread++;
+    });
+    (d2.sms || []).forEach(m => {
+      const ct = ensureCt(m.from);
+      let ch = nu.sms.find(x => x.contactId === ct.id);
+      if (!ch) { ch = { id: uid(), contactId: ct.id, name: ct.name, msgs: [], unread: 0, blocked: false }; nu.sms.push(ch); }
+      ch.msgs.push({ id: uid(), me: false, text: String(m.text || ''), time: t });
+      ch.unread++;
+    });
+    (d2.tweets || []).forEach(tw => nu.tweets.push({ id: uid(), author: String(tw.author || 'Portal News'), handle: String(tw.handle || '@' + String(tw.author || 'feed').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,14)), text: String(tw.text || ''), category: tw.category === 'news' ? 'news' : 'trending', time: t, likes: Math.floor(Math.random()*900)+40, rts: Math.floor(Math.random()*90)+5, replies: Math.floor(Math.random()*30)+2, views: Math.floor(Math.random()*9000)+500, liked: false }));
+    (d2.posts || []).forEach(p => nu.posts.push({ id: uid(), author: String(p.author || 'Perfil'), place: String(p.place || 'Cidade'), scene: String(p.scene || 'Foto espontânea'), caption: String(p.caption || ''), image: '', likes: Math.floor(Math.random()*400)+20, liked: false }));
+    (d2.mails || []).forEach(m => nu.mails.push({ id: uid(), from: String(m.from || 'Contato'), subject: String(m.subject || 'Sem assunto'), body: String(m.body || ''), time: t, folder: 'inbox', unread: true }));
+    nu.notes.push({ id: uid(), title: `Dossiê — ${name}`, body: prompt });
+    const startBal = 1200 + Math.floor(Math.random() * 1800);
+    nu.wallet = {
+      currency: 'R$',
+      balance: startBal,
+      hideBalance: false,
+      cards: [
+        { id: uid(), title: 'Cartão Pérola', subtitle: name.slice(0, 22), last4: String(1000 + Math.floor(Math.random()*8999)), limit: 0 },
+        { id: uid(), title: 'Passe VIP', subtitle: 'Acesso Exclusivo', last4: String(1000 + Math.floor(Math.random()*8999)), limit: 6000 }
+      ],
+      transactions: [
+        { id: uid(), type: 'out', desc: 'Café e reserva inicial', amount: 64.50, time: t, date: fmtDate(nu.worldTime) },
+        { id: uid(), type: 'in', desc: 'Abertura da carteira', amount: startBal + 64.50, time: t, date: fmtDate(nu.worldTime) }
+      ]
+    };
+
+    STORE.universes.push(nu); STORE.activeId = nu.id;
+    ui.uniLoading = false; ui.uniStepLabel = ''; ui.modal = null; ui.app = null; ui.locked = false;
+    save(); render();
+    const first = nu.chats[0] || nu.sms[0];
+    pushBanner(nu.chats[0] ? 'WhatsChat' : 'Mensagens', first ? first.name : name, first ? first.msgs[0].text : 'Universo pronto!', first ? { app: nu.chats[0] ? 'wa' : 'sms', chatId: first.id } : null, first?.name || name);
+  } catch (e) {
+    ui.uniLoading = false; ui.uniStepLabel = ''; ui.uniError = `Erro ao preparar: ${e.message}`; render();
+  }
+}
+async function createCharacterAI() {
+  const idea = document.getElementById('ai-ct-idea')?.value?.trim();
+  if (!idea) { showToast('Descreva uma ideia.'); return; }
+  ui.loading = true; render();
+  try {
+    const raw = await callGemini(
+      `Retorne APENAS JSON: {"name":"","phone":"Privado","memory":""}`,
+      `${contextSnippet()}\nCrie 1 personagem realista a partir de: ${idea}. Em "memory", coloque profissão, idade, personalidade e jeito de escrever (max 150 chars).`,
+      220, true
+    );
+    const d = repairAndParseJSON(raw);
+    U().contacts.push({ id: uid(), name: String(d.name || 'Novo Contato').slice(0,40), phone: String(d.phone || 'Privado'), memory: String(d.memory || '').slice(0,180), unsaved: false, avatar: '' });
+    ui.modal = null; ui.loading = false; save(); render(); showToast('Personagem criado.');
+  } catch (e) { ui.loading = false; render(); showToast(e.message); }
+}
+
+// --- Calendar Helpers ---
+function addCalendarEvent(dateStr, timeStr, title, note = '') {
+  const u = U();
+  if (!title) return;
+  u.events.push({ id: uid(), date: dateStr, time: timeStr || '19:00', title: title.slice(0, 60), note: note.slice(0, 140), done: false });
+  u.events.sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+  save(); render();
+}
+function quickScheduleFromMsg(ch, chatId, msgId) {
+  const chat = getChats(ch).find(c => c.id === chatId);
+  const msg = chat?.msgs.find(m => m.id === msgId);
+  if (!msg) return;
+  const wt = U().worldTime;
+  const hmMatch = msg.text.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+  const timeStr = hmMatch ? `${hmMatch[1].padStart(2,'0')}:${hmMatch[2]}` : `${String((wt.hour+2)%24).padStart(2,'0')}:00`;
+  ui.modal = { type: 'newEvent', date: dateKey(wt.year, wt.month, wt.day), time: timeStr, title: `Compromisso com ${chat.name}`, note: msg.text.slice(0, 120) };
+  render();
+}
+function shiftCalMonth(delta) {
+  const wt = U().worldTime;
+  let y = ui.calViewYear ?? wt.year;
+  let m = (ui.calViewMonth ?? wt.month) + delta;
+  if (m < 1) { m = 12; y--; }
+  if (m > 12) { m = 1; y++; }
+  ui.calViewYear = y;
+  ui.calViewMonth = m;
+  render();
+}
+
+// --- Chat Engine (WhatsChat & SMS) ---
+function getChats(ch) { return ch === 'sms' ? U().sms : U().chats; }
+function openChat(ch, chatId) {
+  const c = getChats(ch).find(x => x.id === chatId);
+  if (c) { c.unread = 0; ui.app = ch; ui.chatId = chatId; ui.inChatSearch = ''; ui.showInChatSearch = false; save(true); render(); scrollChatBottom(); }
+}
+function scrollChatBottom() {
+  setTimeout(() => { const el = document.getElementById('chat-scroll'); if (el) el.scrollTop = el.scrollHeight; }, 20);
+}
+function normTextKey(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9áéíóúâêôãõç]+/g, ' ').trim();
+}
+function isDuplicateReaction(body, chat = null) {
+  const u = U(), key = normTextKey(body);
+  if (!key || key.length < 4) return true;
+  if ((u.recentReactions || []).some(r => normTextKey(r) === key)) return true;
+  if (chat && Array.isArray(chat.msgs)) {
+    if (chat.msgs.slice(-6).some(m => normTextKey(m.text) === key)) return true;
+  }
+  return false;
+}
+async function triggerParallelReaction(excludeName = '') {
+  const u = U();
+  if (!STORE.apiKey.trim() || !u.contacts.length) return;
+  const ex1 = String(excludeName || '').trim().toLowerCase();
+  const ex2 = String(u.lastReactionContact || '').trim().toLowerCase();
+  let pool = u.contacts.filter(c => {
+    const n = c.name.toLowerCase();
+    return n !== ex1 && n !== ex2;
+  });
+  if (!pool.length) pool = u.contacts.filter(c => c.name.toLowerCase() !== ex2);
+  if (!pool.length) pool = u.contacts;
+  const recentList = (u.recentReactions || []).slice(-4).map(r => `- ${r}`).join('\n');
+  try {
+    const raw = await callGemini(
+      `Retorne APENAS JSON curto: {"channel":"wa|sms|x|ig|mail","from":"","subject":"","body":""}`,
+      `${contextSnippet()}\nEscolha UM personagem diferente entre: ${pool.slice(0,8).map(c=>c.name).join(', ')}.\n${recentList ? `Mensagens já enviadas recentemente (NÃO repita assuntos, frases ou ganchos parecidos):\n${recentList}\n` : ''}Gere uma novidade diferente e natural para movimentar a história.`,
+      190, true
+    );
+    const ev = repairAndParseJSON(raw);
+    const from = String(ev.from || pool[Math.floor(Math.random()*pool.length)].name).slice(0, 40);
+    const body = String(ev.body || '').slice(0, 220);
+    if (!body || isDuplicateReaction(body)) return;
+    u.lastReactionContact = from;
+    u.recentReactions = [...(u.recentReactions || []).slice(-7), body];
+    const t = fmtTime(u.worldTime);
+    if (ev.channel === 'x') {
+      u.tweets.unshift({ id: uid(), author: from, handle: '@'+from.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,14), text: body, category: 'trending', time: t, likes: 18, rts: 4, replies: 1, views: 340, liked: false });
+      pushBanner('XTrends', from, body, { app: 'x' }, from);
+    } else if (ev.channel === 'ig') {
+      u.posts.unshift({ id: uid(), author: from, place: 'Cidade', scene: 'Foto espontânea', caption: body, image: '', likes: 62, liked: false });
+      pushBanner('Instasnap', from, body, { app: 'ig' }, from);
+    } else if (ev.channel === 'mail') {
+      u.mails.unshift({ id: uid(), from, subject: String(ev.subject || 'Atualização'), body, time: t, folder: 'inbox', unread: true });
+      applyMailLimit();
+      pushBanner('Mail', from, ev.subject || body, { app: 'mail' }, from);
+    } else {
+      const ch = ev.channel === 'wa' ? 'wa' : 'sms';
+      let ct = u.contacts.find(x => x.name.toLowerCase() === from.toLowerCase());
+      if (!ct) { ct = { id: uid(), name: from, phone: 'Privado', memory: '', unsaved: true, avatar: '' }; u.contacts.push(ct); }
+      const list = getChats(ch);
+      let chat = list.find(x => x.contactId === ct.id);
+      if (!chat) { chat = { id: uid(), contactId: ct.id, name: ct.name, msgs: [], unread: 0, blocked: false }; list.unshift(chat); }
+      if (isDuplicateReaction(body, chat)) return;
+      chat.msgs.push({ id: uid(), me: false, text: body, time: t });
+      applyRetention(chat);
+      chat.unread = (chat.unread || 0) + 1;
+      pushBanner(ch === 'wa' ? 'WhatsChat' : 'Mensagens', from, body, { app: ch, chatId: chat.id }, from);
+    }
+    save(true); render();
+  } catch (_) {}
+}
+async function triggerNextHook() {
+  if (!STORE.apiKey.trim()) { showToast('Configure a chave da API em Ajustes.'); return; }
+  advanceWorldTime(90 + Math.floor(Math.random() * 120));
+  showToast('Avançando tempo e buscando gancho...');
+  await triggerParallelReaction('');
+}
+async function sendChatMsg(ch, chatId, skipAppend = false) {
+  const chat = getChats(ch).find(x => x.id === chatId);
+  if (!chat) return;
+  const inp = document.getElementById('chat-inp');
+  const txt = skipAppend ? '' : (inp?.value || '').trim();
+  if (!skipAppend && !txt) return;
+  if (!skipAppend) {
+    chat.msgs.push({ id: uid(), me: true, text: txt, rp: ui.chatMode === 'rp', time: fmtTime(U().worldTime) });
+    applyRetention(chat);
+    inp.value = '';
+    save(true); render(); scrollChatBottom();
+  }
+  if (chat.blocked && ch === 'wa') return;
+  const reqId = ++ui.reqSeq;
+  ui.loading = true; render();
+  try {
+    const ct = U().contacts.find(c => c.id === chat.contactId);
+    const hist = chat.msgs.slice(-12).map(m => `${m.me ? U().user.name : chat.name}: ${m.text}`).join('\n');
+    const style = ch === 'sms' ? 'SMS curto e direto, sem narração.' : (ui.chatMode === 'rp' ? 'Use ações breves entre *asteriscos* e falas naturais.' : 'Responda como mensagem natural de WhatsApp, curta e realista.');
+    const reply = await callGemini(
+      `Você interpreta ${chat.name} em um RPG realista no celular. ${ct?.memory ? `Perfil: ${ct.memory}.` : ''} ${style} Nunca repita falas anteriores. Responda em pt-BR.`,
+      `${contextSnippet()}\nHistórico recente:\n${hist}\nResponda apenas como ${chat.name}.`,
+      260, false
+    );
+    if (reqId !== ui.reqSeq) return;
+    advanceWorldTime(1 + Math.floor(Math.random() * 4));
+    chat.msgs.push({ id: uid(), me: false, text: reply.trim(), rp: ui.chatMode === 'rp', time: fmtTime(U().worldTime) });
+    applyRetention(chat);
+    save(true); ui.loading = false; render(); scrollChatBottom();
+  } catch (e) {
+    if (reqId === ui.reqSeq) { ui.loading = false; render(); showToast(e.message); }
+  }
+}
+function rewindChat(ch, chatId) {
+  const chat = getChats(ch).find(x => x.id === chatId);
+  if (!chat || !chat.msgs.length) return;
+  if (!chat.msgs[chat.msgs.length - 1].me) chat.msgs.pop();
+  save(); render();
+  sendChatMsg(ch, chatId, true);
+}
+function toggleBlockChat(ch, chatId) {
+  const chat = getChats(ch).find(x => x.id === chatId);
+  if (!chat) return;
+  chat.blocked = !chat.blocked;
+  save(); render();
+  showToast(chat.blocked ? 'Contato bloqueado.' : 'Contato desbloqueado.');
+}
+function deleteChat(ch, chatId) {
+  const u = U();
+  if (ch === 'sms') u.sms = u.sms.filter(x => x.id !== chatId);
+  else u.chats = u.chats.filter(x => x.id !== chatId);
+  ui.chatId = null; save(); render();
+  showToast('Conversa apagada.');
+}
+function addTraceCard(ch, chatId, kind) {
+  const chat = getChats(ch).find(x => x.id === chatId);
+  if (!chat) return;
+  const val = (document.getElementById('trace-val')?.value || '').trim();
+  const note = (document.getElementById('trace-note')?.value || '').trim();
+  if (!val) { showToast('Informe o conteúdo.'); return; }
+  chat.msgs.push({ id: uid(), me: true, trace: { kind, val, note }, text: `${kind}: ${val}`, time: fmtTime(U().worldTime) });
+  applyRetention(chat);
+  ui.modal = null; save(); render(); scrollChatBottom();
+}
+async function sendMailSubmit() {
+  const to = (document.getElementById('mail-to')?.value || '').trim() || 'Contato';
+  const subject = (document.getElementById('mail-subj')?.value || '').trim() || 'Sem assunto';
+  const body = (document.getElementById('mail-body')?.value || '').trim();
+  if (!body) { showToast('Escreva a mensagem.'); return; }
+  const u = U(), t = fmtTime(u.worldTime);
+  u.mails.unshift({ id: uid(), from: to, subject, body, time: t, folder: 'sent', unread: false });
+  applyMailLimit();
+  ui.modal = null; save(); render();
+  showToast('E-mail enviado.');
+  if (STORE.apiKey.trim()) {
+    try {
+      const reply = await callGemini(
+        `Você interpreta ${to} respondendo a um e-mail no universo. Responda em pt-BR, curto e realista.`,
+        `${contextSnippet()}\nAssunto: ${subject}\nMensagem recebida de ${u.user.name}: ${body}`,
+        240, false
+      );
+      u.mails.unshift({ id: uid(), from: to, subject: `Re: ${subject}`, body: reply.trim(), time: fmtTime(u.worldTime), folder: 'inbox', unread: true });
+      applyMailLimit(); save(true);
+      pushBanner('Mail', to, `Re: ${subject}`, { app: 'mail' }, to);
+    } catch (_) {}
+  }
+}
+
+// --- Home & Utility Apps ---
+function iconHTML(key, hideLabel = false) {
+  const info = APP_ICONS[key]; if (!info) return '';
+  const u = U();
+  let badge = 0;
+  if (key === 'wa') badge = u.chats.reduce((a,c) => a + (c.unread || 0), 0);
+  if (key === 'sms') badge = u.sms.reduce((a,c) => a + (c.unread || 0), 0);
+  if (key === 'mail') badge = u.mails.filter(m => m.folder === 'inbox' && m.unread).length;
+  return `<div class="app-item" onclick="openApp('${key}')">
+    <div class="app-icon" style="background:${info.bg}">${info.svg}${badge > 0 ? `<span class="badge">${badge > 99 ? '99+' : badge}</span>` : ''}</div>
+    ${hideLabel ? '' : `<span class="app-label">${info.label}</span>`}
+  </div>`;
+}
+function calcKey(k) {
+  if (k === 'C') { ui.calcVal = '0'; ui.calcPrev = null; ui.calcOp = null; ui.calcFresh = true; render(); return; }
+  if (k === '±') { ui.calcVal = String((parseFloat(ui.calcVal) || 0) * -1); render(); return; }
+  if (k === '%') { ui.calcVal = String((parseFloat(ui.calcVal) || 0) / 100); render(); return; }
+  if (['+','-','×','÷'].includes(k)) { ui.calcPrev = parseFloat(ui.calcVal) || 0; ui.calcOp = k; ui.calcFresh = true; render(); return; }
+  if (k === '=') {
+    if (ui.calcOp === null || ui.calcPrev === null) return;
+    const cur = parseFloat(ui.calcVal) || 0;
+    let res = cur;
+    if (ui.calcOp === '+') res = ui.calcPrev + cur;
+    else if (ui.calcOp === '-') res = ui.calcPrev - cur;
+    else if (ui.calcOp === '×') res = ui.calcPrev * cur;
+    else if (ui.calcOp === '÷') res = cur === 0 ? 0 : ui.calcPrev / cur;
+    ui.calcVal = String(Number(res.toFixed(6)));
+    ui.calcOp = null; ui.calcPrev = null; ui.calcFresh = true; render(); return;
+  }
+  if (ui.calcFresh) { ui.calcVal = k === '.' ? '0.' : k; ui.calcFresh = false; }
+  else { if (k === '.' && ui.calcVal.includes('.')) return; ui.calcVal += k; }
+  render();
+}
+function renderCalc() {
+  return `<div class="app-view" style="background:#0f0b0e;color:#fff">
+    <div class="app-header" style="background:#0f0b0e;border-bottom:0"><button class="icon-btn" style="color:#d98aa8" onclick="goHome()">${SVG.back} Início</button><h2>Calculadora</h2><span style="width:32px"></span></div>
+    <div class="app-body" style="display:flex;flex-direction:column;justify-content:flex-end">
+      <div class="calc-display">${esc(ui.calcVal)}</div>
+      <div class="calc-grid">
+        <button class="calc-btn fn" onclick="calcKey('C')">AC</button>
+        <button class="calc-btn fn" onclick="calcKey('±')">±</button>
+        <button class="calc-btn fn" onclick="calcKey('%')">%</button>
+        <button class="calc-btn op" onclick="calcKey('÷')">÷</button>
+        <button class="calc-btn" onclick="calcKey('7')">7</button>
+        <button class="calc-btn" onclick="calcKey('8')">8</button>
+        <button class="calc-btn" onclick="calcKey('9')">9</button>
+        <button class="calc-btn op" onclick="calcKey('×')">×</button>
+        <button class="calc-btn" onclick="calcKey('4')">4</button>
+        <button class="calc-btn" onclick="calcKey('5')">5</button>
+        <button class="calc-btn" onclick="calcKey('6')">6</button>
+        <button class="calc-btn op" onclick="calcKey('-')">−</button>
+        <button class="calc-btn" onclick="calcKey('1')">1</button>
+        <button class="calc-btn" onclick="calcKey('2')">2</button>
+        <button class="calc-btn" onclick="calcKey('3')">3</button>
+        <button class="calc-btn op" onclick="calcKey('+')">+</button>
+        <button class="calc-btn zero" onclick="calcKey('0')">0</button>
+        <button class="calc-btn" onclick="calcKey('.')">,</button>
+        <button class="calc-btn op" onclick="calcKey('=')">=</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderReminders() {
+  const u = U(), list = u.events;
+  return `<div class="app-view force-light">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Lembretes</h2><button class="icon-btn" onclick="ui.modal={type:'newEvent',date:dateKey(U().worldTime.year,U().worldTime.month,U().worldTime.day),time:'19:00',title:'',note:''};render()">${SVG.plus}</button></div>
+    <div class="app-body">
+      ${list.length ? list.map(ev => `<div class="list-row">
+        <button style="width:22px;height:22px;border-radius:99px;border:2px solid ${ev.done?'var(--blue)':'var(--muted)'};background:${ev.done?'var(--blue)':'transparent'};flex-shrink:0" onclick="const x=U().events.find(k=>k.id==='${ev.id}');x.done=!x.done;save();render()"></button>
+        <div class="row-main"><div class="row-title" style="${ev.done?'text-decoration:line-through;opacity:.6':''}">${esc(ev.title)}</div><div class="row-sub">${esc(ev.date.split('-').reverse().join('/'))} · ${esc(ev.time)}</div></div>
+        <button class="icon-btn" onclick="U().events=U().events.filter(k=>k.id!=='${ev.id}');save();render()">${SVG.trash}</button>
+      </div>`).join('') : '<div class="empty">Nenhum lembrete por enquanto.<br>Toque em + para adicionar.</div>'}
+    </div>
+  </div>`;
+}
+function renderSafari() {
+  const u = U();
+  const favs = u.tweets.slice(0, 4).map(t => t.author);
+  const recents = u.tweets.slice(0, 5);
+  return `<div class="app-view">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Safari</h2><span style="width:32px"></span></div>
+    <div class="app-body">
+      <div style="padding:12px 12px 4px;font-size:16px;font-weight:700">Favoritos</div>
+      <div class="safari-favs">
+        ${(favs.length ? favs : ['Feed','Notícias','Portal','Clima']).map(n => `<div class="safari-fav" onclick="openApp('x')"><div class="safari-fav-box">${esc(String(n).slice(0,1).toUpperCase())}</div><span>${esc(String(n).slice(0,10))}</span></div>`).join('')}
+      </div>
+      ${u.safariArticles.length ? `<div style="padding:10px 12px 2px;font-size:15px;font-weight:700">Pesquisas no universo</div>` + u.safariArticles.map(a => `<div class="safari-card">
+        <div style="font-size:11px;color:var(--blue);font-weight:700;margin-bottom:3px">${esc(a.source)} · ${esc(a.time)}</div>
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">${esc(a.title)}</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.45">${esc(a.summary)}</div>
+      </div>`).join('') : ''}
+      <div class="safari-card">
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:4px">Relatório de privacidade</div>
+        <div style="font-size:12.5px;color:var(--muted)">Nos últimos sete dias, o Safari protegeu sua navegação em ${esc(u.name)}.</div>
+      </div>
+      <div style="padding:12px 12px 4px;font-size:15px;font-weight:700">Abas recentes</div>
+      ${recents.length ? recents.map(t => `<div class="list-row" onclick="openApp('x')"><div class="row-main"><div class="row-title">${esc(t.author)}</div><div class="row-sub">${esc(t.text)}</div></div></div>`).join('') : '<div class="empty" style="padding:20px">As notícias do seu universo aparecerão aqui.</div>'}
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" placeholder="Buscar no universo com IA..." value="${esc(ui.safariQuery)}" oninput="ui.safariQuery=this.value" onkeydown="if(event.key==='Enter')searchSafariAI()">
+      <button class="btn-primary" style="padding:7px 12px;border-radius:10px" ${ui.loading?'disabled':''} onclick="searchSafariAI()">${SVG.search}</button>
+    </div>
+  </div>`;
+}
+function openApp(key) { ui.app = key; ui.chatId = null; ui.activeMailId = null; render(); }
+function goHome() { ui.app = null; ui.chatId = null; ui.activeMailId = null; render(); }
+
+// --- App Renderers ---
+function highlightText(txt, q) {
+  const e = esc(txt);
+  if (!q) return e;
+  const safeQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return e.replace(new RegExp(`(${safeQ})`, 'ig'), '<mark>$1</mark>');
+}
+function renderChatApp(ch) {
+  const u = U(), list = getChats(ch);
+  if (ui.chatId) {
+    const chat = list.find(c => c.id === ui.chatId);
+    if (!chat) { ui.chatId = null; return renderChatApp(ch); }
+    const q = ui.inChatSearch.trim().toLowerCase();
+    const ct = u.contacts.find(c => c.id === chat.contactId);
+    return `<div class="app-view">
+      <div class="app-header">
+        <button class="icon-btn" onclick="ui.chatId=null;render()">${SVG.back}</button>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;min-width:0" onclick="ui.modal={type:'editContact',id:'${chat.contactId}'};render()">
+          ${avatarHTML(chat.name, 'sm', ct?.avatar || '')}
+          <h2 style="flex:0 1 auto">${esc(chat.name)}</h2>
+        </div>
+        <button class="icon-btn" onclick="ui.showInChatSearch=!ui.showInChatSearch;render()">${SVG.search}</button>
+        <button class="icon-btn" onclick="rewindChat('${ch}','${chat.id}')" title="Refazer">${SVG.rewind}</button>
+        <button class="icon-btn" onclick="toggleBlockChat('${ch}','${chat.id}')">${chat.blocked ? 'Desbl.' : 'Bloq.'}</button>
+      </div>
+      ${ui.showInChatSearch ? `<div class="search-wrap"><input class="search-input" placeholder="Buscar na conversa..." value="${esc(ui.inChatSearch)}" oninput="ui.inChatSearch=this.value;render()"></div>` : ''}
+      <div id="chat-scroll" class="chat-scroll ${ch === 'sms' ? 'sms-bg' : 'wa-bg'}">
+        ${chat.msgs.map(m => {
+          if (m.trace) {
+            const ic = m.trace.kind === 'Audio' ? SVG.mic : m.trace.kind === 'Recibo' ? SVG.receipt : SVG.pin;
+            return `<div class="msg-row ${m.me ? 'me' : 'them'}"><div class="trace-card" onclick="ui.modal={type:'msgMenu',ch:'${ch}',chatId:'${chat.id}',msgId:'${m.id}'};render()"><div class="trace-title">${ic} ${esc(m.trace.kind)}</div><div>${esc(m.trace.val)}</div>${m.trace.note ? `<div style="color:var(--muted);margin-top:2px">${esc(m.trace.note)}</div>` : ''}</div></div>`;
+          }
+          const body = highlightText(m.text, q).replace(/\*([^*]+)\*/g, '<em class="bubble-rp">$1</em>');
+          return `<div class="msg-row ${m.me ? 'me' : 'them'}"><div class="bubble${m.rp ? ' bubble-rp' : ''}" onclick="ui.modal={type:'msgMenu',ch:'${ch}',chatId:'${chat.id}',msgId:'${m.id}'};render()">${body}<span class="bubble-time">${esc(m.time)}</span></div></div>`;
+        }).join('')}
+        ${ui.loading ? `<div class="msg-row them"><div class="bubble" style="opacity:.7">digitando...</div></div>` : ''}
+      </div>
+      ${chat.blocked && ch === 'wa' ? `<div class="blocked-bar"><button class="btn-danger" style="flex:1" onclick="deleteChat('${ch}','${chat.id}')">Apagar conversa</button><button class="btn-primary" style="flex:1" onclick="toggleBlockChat('${ch}','${chat.id}')">Desbloquear</button></div>` :
+      `<div class="chip-row">
+        <button class="quick-chip" onclick="const i=document.getElementById('chat-inp');if(i){i.value='Perfeito, combinado.';i.focus();}">Perfeito, combinado.</button>
+        <button class="quick-chip" onclick="const i=document.getElementById('chat-inp');if(i){i.value='Me conta mais sobre isso.';i.focus();}">Me conta mais.</button>
+        <button class="quick-chip" onclick="const i=document.getElementById('chat-inp');if(i){i.value='Chego em alguns minutos.';i.focus();}">Chego já.</button>
+      </div>
+      <div class="chat-composer">
+        <button class="icon-btn" style="color:var(--muted)" onclick="ui.modal={type:'trace',ch:'${ch}',chatId:'${chat.id}'};render()">${SVG.plus}</button>
+        ${ch === 'wa' ? `<button class="mode-pill${ui.chatMode === 'rp' ? ' rp' : ''}" onclick="ui.chatMode=ui.chatMode==='rp'?'msg':'rp';render()">${ui.chatMode === 'rp' ? 'RP' : 'Msg'}</button>` : ''}
+        <input id="chat-inp" class="chat-input" placeholder="${ch === 'sms' ? 'Mensagem de texto' : (ui.chatMode === 'rp' ? 'Cena ou fala...' : 'Mensagem')}" onkeydown="if(event.key==='Enter')sendChatMsg('${ch}','${chat.id}')">
+        <button class="send-btn" ${ui.loading ? 'disabled' : ''} onclick="sendChatMsg('${ch}','${chat.id}')">${SVG.send}</button>
+      </div>`}
+    </div>`;
+  }
+  const s = ui.listSearch.trim().toLowerCase();
+  const unreadTotal = list.filter(c => (c.unread || 0) > 0).length;
+  const filtered = list.filter(c => {
+    if (ui.chatFilter === 'unread' && !(c.unread > 0)) return false;
+    return !s || c.name.toLowerCase().includes(s) || c.msgs.some(m => m.text.toLowerCase().includes(s));
+  });
+  return `<div class="app-view">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>${ch === 'sms' ? 'Mensagens' : 'WhatsChat'}</h2><button class="icon-btn" onclick="ui.modal={type:'newChat',ch:'${ch}'};render()">${SVG.plus}</button></div>
+    <div class="search-wrap"><input class="search-input" placeholder="Buscar conversas..." value="${esc(ui.listSearch)}" oninput="ui.listSearch=this.value;render()"></div>
+    <div class="filter-pills">
+      <button class="filter-pill${ui.chatFilter==='all'?' active':''}" onclick="ui.chatFilter='all';render()">Todas</button>
+      <button class="filter-pill${ui.chatFilter==='unread'?' active':''}" onclick="ui.chatFilter='unread';render()">Não lidas (${unreadTotal})</button>
+    </div>
+    <div class="app-body">
+      ${filtered.length ? filtered.map(c => {
+        const last = c.msgs[c.msgs.length - 1];
+        const ct = u.contacts.find(x => x.id === c.contactId);
+        return `<div class="list-row" onclick="openChat('${ch}','${c.id}')">
+          ${avatarHTML(c.name, '', ct?.avatar || '')}
+          <div class="row-main">
+            <div class="row-title">${esc(c.name)}${c.blocked ? ' <span class="tag">Bloq.</span>' : ''}</div>
+            <div class="row-sub">${last ? esc(last.text) : 'Sem mensagens ainda'}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+            <span class="row-meta">${last ? esc(last.time) : ''}</span>
+            ${c.unread > 0 ? `<span class="badge" style="position:static">${c.unread}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty">Nenhuma conversa ainda.<br>Crie um universo em Ajustes ou toque em +.</div>'}
+    </div>
+  </div>`;
+}
+function renderIG() {
+  const u = U();
+  return `<div class="app-view force-light">
+    <div class="app-header">
+      <button class="icon-btn" onclick="goHome()">${SVG.back} Início</button>
+      <h2>Instasnap</h2>
+      <button class="icon-btn" title="Gerar publicação com IA" ${ui.loading?'disabled':''} onclick="generateInstaPostAI()">${SVG.spark}</button>
+      <button class="icon-btn" onclick="ui.draftPostImg='';ui.modal={type:'newPost'};render()">${SVG.plus}</button>
+    </div>
+    <div class="app-body">
+      <div class="stories-bar">
+        <div class="story-item" onclick="ui.draftPostImg='';ui.modal={type:'newPost'};render()"><div class="story-ring">${avatarHTML(u.user.name,'sm',u.user.avatar)}</div><span>Seu story</span></div>
+        ${u.contacts.slice(0, 8).map(c => `<div class="story-item"><div class="story-ring">${avatarHTML(c.name,'sm',c.avatar)}</div><span style="max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name.split(' ')[0])}</span></div>`).join('')}
+      </div>
+      ${u.posts.length ? u.posts.map(p => {
+        const canDel = p.isOwn || p.author === u.user.name;
+        return `<div class="ig-post">
+          <div class="ig-head">
+            ${avatarHTML(p.author, 'sm')}
+            <div class="row-main"><div class="row-title" style="font-size:13.5px">${esc(p.author)}</div><div class="row-sub" style="font-size:11px">${esc(p.place || '')}</div></div>
+            ${canDel ? `<button class="del-tiny" title="Excluir post" onclick="deleteInstaPost('${p.id}')">${SVG.trash}</button>` : ''}
+          </div>
+          <div class="ig-media${p.image ? ' has-img' : ''}">
+            ${p.image ? `<img src="${p.image}" alt="Foto">` : `<div class="ig-scene-box"><div class="ig-scene-label">Cena sugerida</div><div>${esc(p.scene || p.caption || 'Toque abaixo para anexar uma foto')}</div></div>`}
+          </div>
+          <div class="ig-upload-bar">
+            <span style="font-size:11.5px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.image ? 'Foto anexada' : esc(p.scene || 'Sem foto ainda')}</span>
+            <button class="btn-soft" style="padding:5px 10px;font-size:11.5px" onclick="attachPhotoToPost('${p.id}')">${SVG.image} ${p.image ? 'Trocar foto' : 'Anexar foto'}</button>
+          </div>
+          <div class="ig-actions">
+            <div style="display:flex;gap:12px;align-items:center">
+              <button onclick="const x=U().posts.find(i=>i.id==='${p.id}');x.liked=!x.liked;x.likes+=(x.liked?1:-1);save();render()">${p.liked ? SVG.heartFill : SVG.heart}</button>
+              <span>${SVG.comment}</span>
+              <span>${SVG.share}</span>
+            </div>
+            <span>${SVG.bookmark}</span>
+          </div>
+          <div style="padding:0 12px 12px;font-size:13px;line-height:1.38">
+            <div style="font-weight:700;margin-bottom:2px">${p.likes} curtidas</div>
+            <div><b>${esc(p.author)}</b> ${esc(p.caption)}</div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty">Nenhuma publicação ainda.<br>Toque no ícone de faísca para gerar ou em + para postar.</div>'}
+    </div>
+  </div>`;
+}
+function renderX() {
+  const u = U();
+  const list = u.tweets.filter(t => {
+    if (ui.xTab === 'trending') return (t.category || 'trending') === 'trending' || (t.category === 'news');
+    if (ui.xTab === 'following') return t.category === 'following' || u.contacts.some(c => c.name.toLowerCase() === String(t.author).toLowerCase());
+    return true;
+  });
+  return `<div class="app-view">
+    <div class="app-header">
+      <button class="icon-btn" onclick="goHome()">${SVG.back} Início</button>
+      <h2>XTrends</h2>
+      <button class="icon-btn" title="Gerar notícias" ${ui.loading?'disabled':''} onclick="generateXNewsAI()">${SVG.spark}</button>
+      <button class="icon-btn" onclick="ui.modal={type:'newTweet'};render()">${SVG.plus}</button>
+    </div>
+    <div class="seg-tabs">
+      <button class="seg-tab${ui.xTab==='forYou'?' active':''}" onclick="ui.xTab='forYou';render()">Para você</button>
+      <button class="seg-tab${ui.xTab==='trending'?' active':''}" onclick="ui.xTab='trending';render()">Em alta</button>
+      <button class="seg-tab${ui.xTab==='following'?' active':''}" onclick="ui.xTab='following';render()">Seguindo</button>
+    </div>
+    <div class="app-body">
+      ${list.length ? list.map(t => {
+        const canDel = t.isOwn || t.author === u.user.name || t.handle === u.user.handle;
+        return `<div class="list-row" style="align-items:flex-start">
+          ${avatarHTML(t.author, 'sm')}
+          <div class="row-main">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px">
+              <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(t.author)}</b> <span style="color:var(--muted)">${esc(t.handle)} · ${esc(t.time)}</span></div>
+              ${canDel ? `<button class="del-tiny" title="Excluir publicação" onclick="event.stopPropagation();deleteTweet('${t.id}')">${SVG.trash}</button>` : ''}
+            </div>
+            <div style="font-size:13.5px;line-height:1.35;margin-top:3px">${esc(t.text)}</div>
+            <div class="x-metrics">
+              <span class="x-metric-btn">${SVG.comment} ${t.replies}</span>
+              <button class="x-metric-btn" onclick="const x=U().tweets.find(i=>i.id==='${t.id}');x.rts++;save();render()">${SVG.repost} ${t.rts}</button>
+              <button class="x-metric-btn${t.liked ? ' liked' : ''}" onclick="const x=U().tweets.find(i=>i.id==='${t.id}');x.liked=!x.liked;x.likes+=(x.liked?1:-1);save();render()">${t.liked ? SVG.heartFill : SVG.heart} ${t.likes}</button>
+              <span class="x-metric-btn">${t.views}</span>
+              <span class="x-metric-btn">${SVG.bookmark}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty">Nenhum post nesta aba.<br>Toque no ícone de faísca para gerar notícias do universo.</div>'}
+    </div>
+    <div class="bottom-nav">${SVG.home}${SVG.search}${SVG.spark}${SVG.comment}</div>
+  </div>`;
+}
+function renderNotes() {
+  const u = U();
+  return `<div class="app-view force-light">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Notas</h2><button class="icon-btn" onclick="ui.modal={type:'newNote'};render()">${SVG.plus}</button></div>
+    <div class="app-body">
+      ${u.notes.length ? u.notes.map(n => `<div class="list-row" onclick="ui.modal={type:'newNote',id:'${n.id}'};render()">
+        <div class="row-main"><div class="row-title">${esc(n.title)}</div><div class="row-sub">${esc(n.body)}</div></div>
+        <button class="del-tiny" onclick="event.stopPropagation();U().notes=U().notes.filter(k=>k.id!=='${n.id}');save();render()">${SVG.trash}</button>
+      </div>`).join('') : '<div class="empty">Nenhuma nota ainda. Toque em + para criar.</div>'}
+    </div>
+  </div>`;
+}
+function renderGal() {
+  const u = U();
+  return `<div class="app-view" style="position:relative">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Biblioteca</h2><button class="icon-btn" onclick="openFilePicker(f=>compressImageFile(f,600,0.75,url=>{U().photos.unshift({id:uid(),url,date:fmtDate(U().worldTime)});save();render();}))">${SVG.plus}</button></div>
+    <div class="app-body">
+      ${u.photos.length ? `<div class="gal-date">${fmtDate(u.worldTime)}</div><div class="gal-grid">${u.photos.map(p => `<div class="gal-cell">${p.url ? `<img src="${p.url}">` : esc(p.caption || 'Foto')}</div>`).join('')}</div>` : '<div class="empty">Biblioteca vazia. Toque em + para adicionar fotos.</div>'}
+    </div>
+    <div class="float-pill">
+      <button class="${ui.galTab === 'lib' ? 'active' : ''}" onclick="ui.galTab='lib';render()">Biblioteca</button>
+      <button class="${ui.galTab === 'col' ? 'active' : ''}" onclick="ui.galTab='col';render()">Coleções</button>
+    </div>
+  </div>`;
+}
+function renderContacts() {
+  const u = U(), s = ui.contactsSearch.trim().toLowerCase();
+  const list = u.contacts.filter(c => !s || c.name.toLowerCase().includes(s)).sort((a,b) => a.name.localeCompare(b.name));
+  return `<div class="app-view" style="position:relative">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Contatos</h2><button class="icon-btn" onclick="ui.modal={type:'aiContact'};render()" title="Criar com IA">${SVG.spark}</button><button class="icon-btn" onclick="ui.modal={type:'newContact'};render()">${SVG.plus}</button></div>
+    <div class="search-wrap"><input class="search-input" placeholder="Buscar contatos..." value="${esc(ui.contactsSearch)}" oninput="ui.contactsSearch=this.value;render()"></div>
+    <div class="app-body">
+      <div class="list-row" onclick="pickContactAvatar('__USER__')">${avatarHTML(u.user.name, '', u.user.avatar)}<div class="row-main"><div class="row-title">${esc(u.user.name)}</div><div class="row-sub">Meu cartão · toque para trocar foto</div></div></div>
+      ${list.length ? list.map(c => `<div class="list-row" onclick="ui.modal={type:'editContact',id:'${c.id}'};render()">${avatarHTML(c.name, 'sm', c.avatar)}<div class="row-main"><div class="row-title">${esc(c.name)} ${c.unsaved ? '<span class="tag">Não salvo</span>' : ''}</div><div class="row-sub">${esc(c.memory || c.phone || 'Sem notas')}</div></div></div>`).join('') : '<div class="empty">Nenhum contato salvo.</div>'}
+    </div>
+    <div class="alpha-index">A<br>C<br>F<br>J<br>M<br>R<br>Z</div>
+  </div>`;
+}
+function renderPhone() {
+  const u = U();
+  return `<div class="app-view">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Recentes</h2><span style="width:32px"></span></div>
+    <div class="app-body">
+      ${ui.phoneTab === 'keypad' ? `<div style="text-align:center;font-size:28px;font-weight:600;padding:24px 12px 8px;min-height:66px">${esc(ui.dialNum)}</div>
+        <div class="dial-grid">${['1','2','3','4','5','6','7','8','9','*','0','#'].map(k => `<button class="dial-key" onclick="ui.dialNum+='${k}';render()">${k}</button>`).join('')}</div>
+        <div style="text-align:center"><button class="btn-primary" style="border-radius:99px;padding:14px 28px;background:var(--green);color:#fff" onclick="if(ui.dialNum){U().calls.unshift({id:uid(),name:ui.dialNum,time:fmtTime(U().worldTime),missed:false});ui.dialNum='';save();render();showToast('Ligação simulada.');}">${SVG.phone}</button></div>`
+      : ui.phoneTab === 'contacts' ? u.contacts.map(c => `<div class="list-row" onclick="U().calls.unshift({id:uid(),name:'${esc(c.name)}',time:fmtTime(U().worldTime),missed:false});save();render();showToast('Ligando para ${esc(c.name)}...');">${avatarHTML(c.name,'sm',c.avatar)}<div class="row-main"><div class="row-title">${esc(c.name)}</div><div class="row-sub">${esc(c.phone)}</div></div></div>`).join('') || '<div class="empty">Sem contatos.</div>'
+      : (u.calls.length ? u.calls.map(c => `<div class="list-row">${avatarHTML(c.name,'sm')}<div class="row-main"><div class="row-title" style="${c.missed?'color:var(--red)':''}">${esc(c.name)}</div><div class="row-sub">Principal</div></div><div class="row-meta">${esc(c.time)}</div></div>`).join('') : '<div class="empty">Nenhuma ligação recente.</div>')}
+    </div>
+    <div class="bottom-nav">
+      <button class="icon-btn" style="color:${ui.phoneTab==='recents'?'var(--blue)':'var(--muted)'}" onclick="ui.phoneTab='recents';render()">Recentes</button>
+      <button class="icon-btn" style="color:${ui.phoneTab==='contacts'?'var(--blue)':'var(--muted)'}" onclick="ui.phoneTab='contacts';render()">Contatos</button>
+      <button class="icon-btn" style="color:${ui.phoneTab==='keypad'?'var(--blue)':'var(--muted)'}" onclick="ui.phoneTab='keypad';render()">Teclado</button>
+    </div>
+  </div>`;
+}
+function renderMail() {
+  const u = U();
+  if (ui.activeMailId) {
+    const m = u.mails.find(x => x.id === ui.activeMailId);
+    if (!m) { ui.activeMailId = null; return renderMail(); }
+    m.unread = false; save(true);
+    return `<div class="app-view force-light">
+      <div class="app-header"><button class="icon-btn" onclick="ui.activeMailId=null;render()">${SVG.back} Mail</button><h2>E-mail</h2><span style="width:32px"></span></div>
+      <div class="app-body" style="padding:14px">
+        <div style="font-size:17px;font-weight:700;margin-bottom:6px">${esc(m.subject)}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px">De: <b>${esc(m.from)}</b> · ${esc(m.time)}</div>
+        <div style="font-size:14px;line-height:1.5;white-space:pre-wrap;margin-bottom:20px">${esc(m.body)}</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-primary" style="flex:1" onclick="ui.modal={type:'newMail',to:'${esc(m.from)}',subj:'Re: ${esc(m.subject)}'};render()">Responder</button>
+          <button class="btn-soft" style="flex:1" onclick="ui.modal={type:'newMail',to:'',subj:'Enc: ${esc(m.subject)}',body:'${esc(m.body).replace(/'/g,'')}'};render()">Encaminhar</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  const items = u.mails.filter(m => m.folder === ui.mailFolder);
+  return `<div class="app-view force-light">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Mail</h2><button class="icon-btn" onclick="ui.modal={type:'newMail'};render()">${SVG.plus}</button></div>
+    <div class="seg-tabs">
+      <button class="seg-tab${ui.mailFolder==='inbox'?' active':''}" onclick="ui.mailFolder='inbox';render()">Entrada</button>
+      <button class="seg-tab${ui.mailFolder==='sent'?' active':''}" onclick="ui.mailFolder='sent';render()">Enviados</button>
+    </div>
+    <div class="app-body">
+      ${items.length ? items.map(m => `<div class="list-row" onclick="ui.activeMailId='${m.id}';render()">
+        <div style="width:8px;height:8px;border-radius:99px;background:${m.unread?'var(--blue)':'transparent'};flex-shrink:0"></div>
+        <div class="row-main"><div class="row-title">${esc(m.from)}</div><div class="row-sub" style="color:var(--text);font-weight:${m.unread?'600':'400'}">${esc(m.subject)}</div><div class="row-sub">${esc(m.body)}</div></div>
+        <div class="row-meta">${esc(m.time)}</div>
+      </div>`).join('') : '<div class="empty">Pasta vazia.</div>'}
+    </div>
+  </div>`;
+}
+function renderCal() {
+  const u = U(), wt = u.worldTime;
+  const viewY = ui.calViewYear ?? wt.year;
+  const viewM = ui.calViewMonth ?? wt.month;
+  const todayKey = dateKey(wt.year, wt.month, wt.day);
+  const selKey = ui.calSelectedDay || todayKey;
+  const firstDow = new Date(viewY, viewM - 1, 1).getDay();
+  const dim = daysInMonth(viewY, viewM);
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push('<div class="cal-day empty"></div>');
+  for (let d = 1; d <= dim; d++) {
+    const dk = dateKey(viewY, viewM, d);
+    const hasEv = u.events.some(e => e.date === dk);
+    const cls = `cal-day${dk === todayKey ? ' today' : ''}${dk === selKey ? ' selected' : ''}`;
+    cells.push(`<button class="${cls}" onclick="ui.calSelectedDay='${dk}';render()">${d}${hasEv ? '<span class="cal-dot"></span>' : ''}</button>`);
+  }
+  const dayEvents = u.events.filter(e => e.date === selKey);
+  const upcoming = u.events.filter(e => e.date >= todayKey).slice(0, 10);
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  return `<div class="app-view force-light">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Calendário</h2><button class="icon-btn" onclick="ui.modal={type:'newEvent',date:'${selKey}',time:'19:00',title:'',note:''};render()">${SVG.plus}</button></div>
+    <div class="app-body">
+      <div class="card">
+        <div class="cal-nav">
+          <button class="icon-btn" onclick="shiftCalMonth(-1)">${SVG.back}</button>
+          <span class="cal-nav-title">${months[(viewM - 1) % 12]} ${viewY}</span>
+          <button class="icon-btn" onclick="shiftCalMonth(1)" style="transform:rotate(180deg)">${SVG.back}</button>
+        </div>
+        <div class="cal-grid" style="margin-bottom:4px">
+          ${['D','S','T','Q','Q','S','S'].map(w => `<div class="cal-dow">${w}</div>`).join('')}
+        </div>
+        <div class="cal-grid">${cells.join('')}</div>
+      </div>
+      <div class="card">
+        <h3>Compromissos · ${esc(selKey.split('-').reverse().join('/'))}</h3>
+        ${dayEvents.length ? dayEvents.map(ev => `<div class="list-row" style="padding:8px 0;background:transparent">
+          <div class="row-main"><div class="row-title">${esc(ev.title)}</div><div class="row-sub">${esc(ev.time)}${ev.note ? ' · ' + esc(ev.note) : ''}</div></div>
+          <button class="del-tiny" onclick="U().events=U().events.filter(k=>k.id!=='${ev.id}');save();render()">${SVG.trash}</button>
+        </div>`).join('') : '<div style="font-size:12.5px;color:var(--muted)">Nenhum evento neste dia. Toque em + para agendar.</div>'}
+      </div>
+      <div class="card">
+        <h3>Próximos na agenda</h3>
+        ${upcoming.length ? upcoming.map(ev => `<div class="list-row" style="padding:8px 0;background:transparent" onclick="ui.calSelectedDay='${ev.date}';render()">
+          <div class="row-main"><div class="row-title">${esc(ev.title)}</div><div class="row-sub">${esc(ev.date.split('-').reverse().join('/'))} · ${esc(ev.time)}</div></div>
+        </div>`).join('') : '<div style="font-size:12.5px;color:var(--muted)">Sem próximos compromissos.</div>'}
+      </div>
+    </div>
+  </div>`;
+}
+function fmtMoney(val, cur = 'R$') {
+  const n = Number(val) || 0;
+  return `${cur} ${n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+function submitWalletTx(kind) {
+  const u = U(), w = u.wallet;
+  const amt = parseFloat(String(document.getElementById('w-amt')?.value || '').replace(',', '.'));
+  const desc = (document.getElementById('w-desc')?.value || '').trim() || (kind === 'in' ? 'Entrada' : kind === 'out' ? 'Gasto' : 'Transferência');
+  if (!Number.isFinite(amt) || amt <= 0) { showToast('Informe um valor válido.'); return; }
+  const t = fmtTime(u.worldTime), d = fmtDate(u.worldTime);
+  if (kind === 'in') {
+    w.balance = Number((w.balance + amt).toFixed(2));
+    w.transactions.unshift({ id: uid(), type: 'in', desc, amount: amt, time: t, date: d });
+    showToast('Entrada registrada.');
+  } else if (kind === 'out') {
+    w.balance = Number((w.balance - amt).toFixed(2));
+    w.transactions.unshift({ id: uid(), type: 'out', desc, amount: amt, time: t, date: d });
+    showToast('Gasto registrado.');
+  } else if (kind === 'transfer') {
+    const toId = document.getElementById('w-to')?.value;
+    const ct = u.contacts.find(c => c.id === toId);
+    const toName = ct ? ct.name : 'Contato';
+    w.balance = Number((w.balance - amt).toFixed(2));
+    w.transactions.unshift({ id: uid(), type: 'out', desc: `Transf. para ${toName}: ${desc}`, amount: amt, time: t, date: d });
+    if (ct) {
+      let chat = u.chats.find(x => x.contactId === ct.id);
+      if (!chat) { chat = { id: uid(), contactId: ct.id, name: ct.name, msgs: [], unread: 0, blocked: false }; u.chats.unshift(chat); }
+      chat.msgs.push({ id: uid(), me: true, trace: { kind: 'Recibo', val: fmtMoney(amt, w.currency), note: desc }, text: `Recibo: ${fmtMoney(amt, w.currency)} (${desc})`, time: t });
+      applyRetention(chat);
+    }
+    showToast(`Transferência enviada para ${toName}.`);
+  }
+  ui.modal = null; save(); render();
+}
+function renderWallet() {
+  const u = U(), w = u.wallet;
+  const mainCard = w.cards[0] || { title: 'Cartão Pérola', subtitle: 'Principal', last4: '4821' };
+  const balText = w.hideBalance ? `${w.currency} •••••` : fmtMoney(w.balance, w.currency);
+  return `<div class="app-view">
+    <div class="app-header">
+      <button class="icon-btn" onclick="goHome()">${SVG.back} Início</button>
+      <h2>Carteira</h2>
+      <button class="icon-btn" onclick="U().wallet.currency=U().wallet.currency==='R$'?'US$':'R$';save();render()">${esc(w.currency)}</button>
+    </div>
+    <div class="app-body">
+      <div class="wallet-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div>
+            <div style="font-size:12px;font-weight:700;opacity:.72;letter-spacing:.4px;text-transform:uppercase">${esc(mainCard.title)}</div>
+            <div style="font-size:11.5px;opacity:.65">${esc(u.user.name)} · •••• ${esc(mainCard.last4)}</div>
+          </div>
+          <button style="color:#2f1f26;padding:6px;border-radius:99px;background:rgba(255,255,255,0.45)" onclick="U().wallet.hideBalance=!U().wallet.hideBalance;save();render()" title="Mostrar/Ocultar saldo">${w.hideBalance ? SVG.eyeOff : SVG.eye}</button>
+        </div>
+        <div style="font-size:11.5px;opacity:.7;margin-bottom:2px">Saldo disponível</div>
+        <div style="font-size:30px;font-weight:800;letter-spacing:-0.8px">${esc(balText)}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">
+          <button class="btn-soft" style="background:rgba(255,255,255,0.65);color:#2f1f26;border-color:rgba(255,255,255,0.8);padding:8px 6px;font-size:12px" onclick="ui.modal={type:'walletTx',kind:'in'};render()">${SVG.plus} Entrada</button>
+          <button class="btn-soft" style="background:rgba(255,255,255,0.65);color:#2f1f26;border-color:rgba(255,255,255,0.8);padding:8px 6px;font-size:12px" onclick="ui.modal={type:'walletTx',kind:'out'};render()">− Gasto</button>
+          <button class="btn-soft" style="background:rgba(255,255,255,0.65);color:#2f1f26;border-color:rgba(255,255,255,0.8);padding:8px 6px;font-size:12px" onclick="ui.modal={type:'walletTx',kind:'transfer'};render()">${SVG.send} Enviar</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Cartões & Passes</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${w.cards.map(c => `<div class="wallet-pass">
+            <div><div style="font-size:13.5px;font-weight:700">${esc(c.title)}</div><div style="font-size:11.5px;color:var(--muted)">${esc(c.subtitle || 'Ativo')}</div></div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted)">•••• ${esc(c.last4)}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <h3>Extrato</h3>
+        ${w.transactions.length ? w.transactions.slice(0, 25).map(tx => `<div class="list-row" style="padding:9px 0;background:transparent">
+          <div class="row-main"><div class="row-title" style="font-size:13.5px">${esc(tx.desc)}</div><div class="row-sub">${esc(tx.date || '')} · ${esc(tx.time || '')}</div></div>
+          <div class="wallet-tx-amt ${tx.type === 'in' ? 'in' : 'out'}" style="font-size:13px">${tx.type === 'in' ? '+' : '−'} ${esc(fmtMoney(tx.amount, w.currency))}</div>
+        </div>`).join('') : '<div style="font-size:12.5px;color:var(--muted)">Nenhuma movimentação ainda.</div>'}
+      </div>
+    </div>
+  </div>`;
+}
+function renderSettings() {
+  const u = U();
+  return `<div class="app-view">
+    <div class="app-header"><button class="icon-btn" onclick="goHome()">${SVG.back} Início</button><h2>Ajustes</h2><span style="width:32px"></span></div>
+    <div class="app-body">
+      <div class="card">
+        <h3>API Gemini</h3>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input id="api-key-inp" class="search-input" type="${ui.showKey ? 'text' : 'password'}" placeholder="Cole sua chave AIza..." value="${esc(STORE.apiKey)}">
+          <button class="btn-soft" onclick="ui.showKey=!ui.showKey;render()">${ui.showKey ? SVG.eyeOff : SVG.eye}</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-primary" style="flex:1" onclick="saveApiKey()">Salvar chave</button>
+          <button class="btn-soft" style="flex:1" onclick="testApiKey()">Testar chave</button>
+        </div>
+        ${ui.apiStatus ? `<div class="api-status ${ui.apiStatus.ok === true ? 'ok' : ui.apiStatus.ok === false ? 'err' : 'info'}">${esc(ui.apiStatus.msg)}</div>` : ''}
+      </div>
+      <div class="card">
+        <h3>Universos</h3>
+        ${STORE.universes.map(x => `<div class="list-row" style="padding:8px 0;background:transparent" onclick="STORE.activeId='${x.id}';save();render()">
+          <div class="row-main"><div class="row-title">${esc(x.name)} ${x.id === STORE.activeId ? '<span class="tag">Ativo</span>' : ''}</div><div class="row-sub">${esc(x.tone)} · ${x.contacts.length} contatos</div></div>
+          ${STORE.universes.length > 1 ? `<button class="del-tiny" onclick="event.stopPropagation();STORE.universes=STORE.universes.filter(k=>k.id!=='${x.id}');if(STORE.activeId==='${x.id}')STORE.activeId=STORE.universes[0].id;save();render()">${SVG.trash}</button>` : ''}
+        </div>`).join('')}
+        <button class="btn-primary" style="width:100%;margin-top:10px" onclick="ui.uniError='';ui.modal={type:'newUniverse'};render()">${SVG.plus} Criar novo universo</button>
+      </div>
+      <div class="card">
+        <h3>Backup & Dados</h3>
+        <label style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:10px">
+          <span>Incluir chave da API no backup</span>
+          <input type="checkbox" ${ui.backupIncludeKey ? 'checked' : ''} onchange="ui.backupIncludeKey=this.checked;render()">
+        </label>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn-primary" style="width:100%" onclick="exportBackupFile('all')">${SVG.download} Exportar Backup Completo (.json)</button>
+          <button class="btn-soft" style="width:100%" onclick="exportBackupFile('active')">${SVG.download} Exportar Universo Ativo (.json)</button>
+          <button class="btn-soft" style="width:100%" onclick="openBackupFilePicker()">${SVG.upload} Importar Backup (.json)</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn-soft" onclick="openBackupTextModal('export','all')">${SVG.copy} Copiar JSON</button>
+            <button class="btn-soft" onclick="openBackupTextModal('import','all')">${SVG.upload} Colar JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Preferências & Aparência</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <button class="btn-soft" style="flex:1" onclick="STORE.theme=STORE.theme==='dark'?'light':'dark';save();render()">Tema: ${STORE.theme==='dark'?'Escuro':'Claro'}</button>
+          <button class="btn-soft" style="flex:1" onclick="pickLockWallpaper()">${SVG.image} Wallpaper</button>
+        </div>
+        ${u.lockWallpaper ? `<button class="btn-soft" style="width:100%;margin-bottom:10px" onclick="U().lockWallpaper='';save();render()">Restaurar wallpaper padrão</button>` : ''}
+        <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:8px 0"><span>Eventos em segundo plano</span><input type="checkbox" ${u.autoEvents?'checked':''} onchange="U().autoEvents=this.checked;save();render()"></label>
+        <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:8px 0"><span>Vibrar em notificações</span><input type="checkbox" ${u.vibrateOnNotif?'checked':''} onchange="U().vibrateOnNotif=this.checked;save();render()"></label>
+        <label class="field">Limite de e-mails por pasta<input type="number" min="5" max="100" value="${u.mailLimit}" onchange="U().mailLimit=Math.max(5,Math.min(100,parseInt(this.value,10)||15));applyMailLimit();save();render()"></label>
+        <button class="btn-danger" style="width:100%" onclick="localStorage.removeItem('${STORE_KEY}');location.reload()">Resetar dados locais</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// --- Modals ---
+function renderModal() {
+  const m = ui.modal; if (!m) return '';
+  let inner = '';
+  if (m.type === 'newUniverse') {
+    inner = `<h3>Criar Universo</h3>
+      <label class="field">Nome do universo<input id="mu-name" placeholder="Ex.: Vida Secreta: Cidade das Luzes"></label>
+      <label class="field">Tom<select id="mu-tone"><option>Vida / Historinha</option><option selected>Misto</option><option>Mistério / Investigação</option></select></label>
+      <label class="field">Premissa / Personagens<textarea id="mu-prompt" rows="5" placeholder="Escreva 1-2 frases e use Expandir com IA, ou cole tudo..."></textarea></label>
+      ${ui.uniError ? `<div class="api-status err" style="margin-bottom:8px">${SVG.warn} ${esc(ui.uniError)}</div>` : ''}
+      <button class="btn-soft" style="width:100%;margin-bottom:8px" ${ui.uniLoading?'disabled':''} onclick="expandUniversePrompt()">${SVG.spark} Expandir com IA</button>
+      <button class="btn-primary" style="width:100%" ${ui.uniLoading?'disabled':''} onclick="createUniverseSubmit()">${ui.uniLoading ? esc(ui.uniStepLabel||'Preparando...') : 'Criar e popular universo'}</button>`;
+  } else if (m.type === 'aiContact') {
+    inner = `<h3>Criar Personagem com IA</h3>
+      <label class="field">Ideia ou característica<textarea id="ai-ct-idea" rows="3" placeholder="Ex.: Produtora rival, sarcástica e misteriosa"></textarea></label>
+      <button class="btn-primary" style="width:100%" ${ui.loading?'disabled':''} onclick="createCharacterAI()">${ui.loading?'Criando...':`${SVG.spark} Gerar personagem`}</button>`;
+  } else if (m.type === 'newContact' || m.type === 'editContact') {
+    const c = m.type === 'editContact' ? U().contacts.find(x => x.id === m.id) : null;
+    inner = `<h3>${c ? 'Editar Contato' : 'Novo Contato'}</h3>
+      ${c ? `<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">${avatarHTML(c.name,'lg',c.avatar)}<div style="display:flex;flex-direction:column;gap:6px;flex:1"><button class="btn-primary" onclick="pickContactAvatar('${c.id}')">${SVG.image} Escolher foto</button>${c.avatar ? `<button class="btn-soft" onclick="U().contacts.find(x=>x.id==='${c.id}').avatar='';save();render()">Restaurar iniciais</button>` : ''}</div></div>` : ''}
+      <label class="field">Nome<input id="ct-n" value="${esc(c?.name||'')}"></label>
+      <label class="field">Telefone<input id="ct-p" value="${esc(c?.phone||'')}"></label>
+      <label class="field">Memória curta<textarea id="ct-m" rows="3">${esc(c?.memory||'')}</textarea></label>
+      <div style="display:flex;gap:8px">
+        <button class="btn-primary" style="flex:1" onclick="const n=document.getElementById('ct-n').value.trim();if(!n)return;const p=document.getElementById('ct-p').value.trim();const mem=document.getElementById('ct-m').value.trim();if('${c?.id||''}'){const x=U().contacts.find(k=>k.id==='${c?.id||''}');x.name=n;x.phone=p;x.memory=mem;x.unsaved=false;}else{U().contacts.push({id:uid(),name:n,phone:p,memory:mem,unsaved:false,avatar:''});}ui.modal=null;save();render();">Salvar</button>
+        ${c ? `<button class="btn-danger" onclick="U().contacts=U().contacts.filter(k=>k.id!=='${c.id}');ui.modal=null;save();render()">${SVG.trash}</button>` : ''}
+      </div>`;
+  } else if (m.type === 'newChat') {
+    const u = U();
+    inner = `<h3>Nova conversa (${m.ch==='sms'?'SMS':'WhatsChat'})</h3>
+      ${u.contacts.map(c => `<div class="list-row" style="padding:8px 0" onclick="const list=getChats('${m.ch}');let ch=list.find(x=>x.contactId==='${c.id}');if(!ch){ch={id:uid(),contactId:'${c.id}',name:'${esc(c.name)}',msgs:[],unread:0,blocked:false};list.unshift(ch);}ui.modal=null;openChat('${m.ch}',ch.id)">${avatarHTML(c.name,'sm',c.avatar)}<div class="row-title">${esc(c.name)}</div></div>`).join('') || '<div class="empty">Adicione contatos primeiro.</div>'}`;
+  } else if (m.type === 'msgMenu') {
+    const chat = getChats(m.ch).find(c => c.id === m.chatId);
+    const msg = chat?.msgs.find(x => x.id === m.msgId);
+    if (!msg) return '';
+    inner = `<h3>Editar / Apagar mensagem</h3>
+      <label class="field">Texto<textarea id="ed-msg" rows="3">${esc(msg.text)}</textarea></label>
+      <button class="btn-soft" style="width:100%;margin-bottom:8px" onclick="quickScheduleFromMsg('${m.ch}','${m.chatId}','${m.msgId}')">${SVG.plus} Agendar no Calendário</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn-primary" style="flex:1" onclick="const x=getChats('${m.ch}').find(c=>c.id==='${m.chatId}').msgs.find(i=>i.id==='${m.msgId}');x.text=document.getElementById('ed-msg').value;ui.modal=null;save();render()">Salvar</button>
+        <button class="btn-danger" onclick="const ch=getChats('${m.ch}').find(c=>c.id==='${m.chatId}');ch.msgs=ch.msgs.filter(i=>i.id!=='${m.msgId}');ui.modal=null;save();render()">${SVG.trash}</button>
+      </div>`;
+  } else if (m.type === 'newEvent') {
+    inner = `<h3>Novo Evento</h3>
+      <label class="field">Data<input id="ev-date" type="date" value="${esc(m.date)}"></label>
+      <label class="field">Horário<input id="ev-time" type="time" value="${esc(m.time || '19:00')}"></label>
+      <label class="field">Título<input id="ev-title" value="${esc(m.title || '')}" placeholder="Ex.: Jantar no restaurante"></label>
+      <label class="field">Observação / Local<textarea id="ev-note" rows="2" placeholder="Detalhes opcionais...">${esc(m.note || '')}</textarea></label>
+      <button class="btn-primary" style="width:100%" onclick="const d=document.getElementById('ev-date').value;const tm=document.getElementById('ev-time').value;const ti=document.getElementById('ev-title').value.trim();const nt=document.getElementById('ev-note').value.trim();if(!ti){showToast('Informe um título.');return;}addCalendarEvent(d,tm,ti,nt);ui.modal=null;showToast('Evento salvo na agenda.');">Salvar na agenda</button>`;
+  } else if (m.type === 'trace') {
+    inner = `<h3>Anexar rastro cotidiano</h3>
+      <label class="field">Tipo<select id="trace-kind"><option>Audio</option><option>Recibo</option><option>Check-in</option></select></label>
+      <label class="field">Conteúdo principal<input id="trace-val" placeholder="Ex.: 0:18 - 'Te vejo às 22h' ou Café $18"></label>
+      <label class="field">Observação opcional<input id="trace-note" placeholder="Horário ou detalhe"></label>
+      <button class="btn-primary" style="width:100%" onclick="addTraceCard('${m.ch}','${m.chatId}',document.getElementById('trace-kind').value)">Inserir</button>`;
+  } else if (m.type === 'newMail') {
+    inner = `<h3>Novo E-mail</h3>
+      <label class="field">Para<input id="mail-to" value="${esc(m.to||'')}"></label>
+      <label class="field">Assunto<input id="mail-subj" value="${esc(m.subj||'')}"></label>
+      <label class="field">Mensagem<textarea id="mail-body" rows="4">${esc(m.body||'')}</textarea></label>
+      <button class="btn-primary" style="width:100%" onclick="sendMailSubmit()">Enviar</button>`;
+  } else if (m.type === 'newNote') {
+    const n = m.id ? U().notes.find(x => x.id === m.id) : null;
+    inner = `<h3>${n?'Editar Nota':'Nova Nota'}</h3>
+      <label class="field">Título<input id="nt-t" value="${esc(n?.title||'')}"></label>
+      <label class="field">Conteúdo<textarea id="nt-b" rows="5">${esc(n?.body||'')}</textarea></label>
+      <button class="btn-primary" style="width:100%" onclick="const t=document.getElementById('nt-t').value.trim()||'Nota';const b=document.getElementById('nt-b').value;if('${n?.id||''}'){const x=U().notes.find(k=>k.id==='${n?.id||''}');x.title=t;x.body=b;}else{U().notes.unshift({id:uid(),title:t,body:b});}ui.modal=null;save();render()">Salvar</button>`;
+  } else if (m.type === 'newPost') {
+    const hasImg = Boolean(ui.draftPostImg);
+    inner = `<h3>Novo Post Instasnap</h3>
+      <div class="ig-preview-box">${hasImg ? `<img src="${ui.draftPostImg}" alt="Pré-visualização">` : '<span>Nenhuma foto selecionada (opcional)</span>'}</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="btn-soft" style="flex:1" onclick="pickDraftPostImage()">${SVG.image} ${hasImg ? 'Trocar foto' : 'Selecionar foto'}</button>
+        ${hasImg ? `<button class="btn-danger" onclick="ui.draftPostImg='';render()">Remover</button>` : ''}
+      </div>
+      <label class="field">Local<input id="ig-pl" value="${esc(m.place ?? 'Cidade')}"></label>
+      <label class="field">Legenda<textarea id="ig-cap" rows="3" placeholder="Escreva a legenda ou cena...">${esc(m.caption || '')}</textarea></label>
+      ${hasImg ? `<label style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:12px"><span>Salvar também na Galeria / Widget</span><input id="ig-save-gal" type="checkbox" ${m.saveToGal !== false ? 'checked' : ''}></label>` : ''}
+      <button class="btn-primary" style="width:100%" onclick="publishInstaPost()">Publicar</button>`;
+  } else if (m.type === 'newTweet') {
+    inner = `<h3>Novo Post XTrends</h3>
+      <label class="field">Texto<textarea id="tw-txt" rows="3" placeholder="O que está acontecendo?"></textarea></label>
+      <button class="btn-primary" style="width:100%" onclick="const t=document.getElementById('tw-txt').value.trim();if(!t)return;U().tweets.unshift({id:uid(),author:U().user.name,handle:U().user.handle,text:t,category:'following',time:fmtTime(U().worldTime),likes:0,rts:0,replies:0,views:12,liked:false,isOwn:true});ui.modal=null;save();render()">Postar</button>`;
+  } else if (m.type === 'walletTx') {
+    const title = m.kind === 'in' ? 'Adicionar valor' : m.kind === 'out' ? 'Registrar gasto' : 'Transferir para contato';
+    inner = `<h3>${title}</h3>
+      ${m.kind === 'transfer' ? `<label class="field">Para<select id="w-to">${U().contacts.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>` : ''}
+      <label class="field">Valor (${U().wallet.currency})<input id="w-amt" type="number" step="0.01" min="0.01" placeholder="Ex.: 120.00"></label>
+      <label class="field">Descrição<input id="w-desc" placeholder="Ex.: Café, cachê, presente..."></label>
+      <button class="btn-primary" style="width:100%" onclick="submitWalletTx('${m.kind}')">Confirmar</button>`;
+  } else if (m.type === 'backupText') {
+    const isExp = m.mode === 'export';
+    inner = `<h3>${isExp ? 'Copiar Backup (JSON)' : 'Colar Backup (JSON)'}</h3>
+      <label class="field">${isExp ? 'Toque em Copiar JSON ou selecione o texto abaixo:' : 'Cole aqui o conteúdo JSON salvo anteriormente:'}
+        <textarea id="backup-json-ta" rows="8" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px" ${isExp ? 'readonly' : ''} placeholder="{ &quot;universes&quot;: [...] }">${esc(m.text || '')}</textarea>
+      </label>
+      ${isExp
+        ? `<button class="btn-primary" style="width:100%" onclick="copyBackupTextFromModal()">${SVG.copy} Copiar JSON</button>`
+        : `<button class="btn-primary" style="width:100%" onclick="importBackupFromModalText()">${SVG.upload} Validar e Importar</button>`}`;
+  } else if (m.type === 'confirmImport') {
+    const count = m.data.universes.length;
+    const names = m.data.universes.slice(0, 4).map(u => esc(u.name)).join(', ');
+    inner = `<h3>Importar Backup</h3>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45">
+        Encontrado(s) <b>${count}</b> universo(s): ${names}${count > 4 ? '...' : ''}.<br>
+        Escolha como deseja importar:
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn-primary" style="width:100%" onclick="applyImportedBackup(ui.modal.data, false)">${SVG.plus} Adicionar como novos slots (seguro)</button>
+        <button class="btn-danger" style="width:100%" onclick="applyImportedBackup(ui.modal.data, true)">${SVG.warn} Substituir todos os dados atuais</button>
+      </div>`;
+  }
+  return `<div class="modal-back" onclick="if(event.target===this){ui.modal=null;ui.draftPostImg='';render();}"><div class="modal-sheet">${inner}<button class="btn-soft" style="width:100%;margin-top:8px" onclick="ui.modal=null;ui.draftPostImg='';render()">Fechar</button></div></div>`;
+}
+
+// --- Main Render ---
+function renderAnalogClock(wt) {
+  const hDeg = ((wt.hour % 12) + wt.minute / 60) * 30;
+  const mDeg = wt.minute * 6;
+  return `<svg viewBox="0 0 100 100" style="width:72%;height:72%">
+    <circle cx="50" cy="50" r="46" fill="#fff"/>
+    ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a => `<line x1="50" y1="9" x2="50" y2="15" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`).join('')}
+    <line x1="50" y1="50" x2="50" y2="27" stroke="#2c1e24" stroke-width="4.2" stroke-linecap="round" transform="rotate(${hDeg} 50 50)"/>
+    <line x1="50" y1="50" x2="50" y2="17" stroke="#2c1e24" stroke-width="3" stroke-linecap="round" transform="rotate(${mDeg} 50 50)"/>
+    <circle cx="50" cy="50" r="3.5" fill="#d98aa8"/>
+  </svg>`;
+}
+function render() {
+  document.documentElement.dataset.theme = STORE.theme;
+  const u = U(), phone = document.getElementById('phone');
+  if (!phone) return;
+  const wt = u.worldTime, t = fmtTime(wt);
+  const wallStyle = u.lockWallpaper ? `background-image:url('${u.lockWallpaper}')` : '';
+  const statusBar = `<div class="status-bar${!ui.app ? ' over-wall' : ''}"><span>${t}</span><div class="dynamic-island"></div><div class="status-icons"><span>5G</span><div style="width:20px;height:10px;border:1px solid currentColor;border-radius:3px;padding:1px"><div style="width:82%;height:100%;background:#69c99c;border-radius:1px"></div></div></div></div>`;
+
+  let content = '';
+  if (!ui.app) {
+    const page0 = `<div>
+      <div class="widgets-row">
+        <div>
+          <div class="widget-card" onclick="openApp('gal')" style="cursor:pointer">
+            <div class="widget-photo-bg" style="${u.photos[0]?.url ? `background-image:url('${u.photos[0].url}')` : ''}"><span style="font-size:11px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.8)">${esc(u.name)}</span></div>
+          </div>
+          <div class="widget-caption">Fotos</div>
+        </div>
+        <div>
+          <div class="widget-card clock-widget">
+            ${renderAnalogClock(wt)}
+            <div class="clock-shortcuts">
+              <button class="clock-chip" onclick="advanceWorldTime(30);render()">+30m</button>
+              <button class="clock-chip" onclick="advanceWorldTime(120);render()">+2h</button>
+              <button class="clock-chip" onclick="advanceToNextDay()">Próx. dia</button>
+              <button class="clock-chip" style="background:rgba(217,138,168,0.65)" onclick="triggerNextHook()">Gancho</button>
+            </div>
+          </div>
+          <div class="widget-caption">Relógio</div>
+        </div>
+        <div class="weather-widget">
+          <div class="weather-top">
+            <div><div class="weather-city">${esc(u.name.slice(0, 18))}</div><div class="weather-temp">24°</div></div>
+            <div style="text-align:right;font-size:11.5px;opacity:.92"><div>Brisa suave</div><div>Máx.: 27° Mín.: 19°</div></div>
+          </div>
+          <div class="weather-hours">
+            <div><div>Agora</div><b>24°</b></div>
+            <div><div>+1h</div><b>25°</b></div>
+            <div><div>+2h</div><b>26°</b></div>
+            <div><div>+3h</div><b>25°</b></div>
+            <div><div>+4h</div><b>23°</b></div>
+            <div><div>+5h</div><b>22°</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="app-grid">
+        ${['wa','ig','x','mail','cal','notes','wallet','reminders'].map(k => iconHTML(k)).join('')}
+      </div>
+    </div>`;
+
+    const page1 = `<div>
+      <div class="app-grid" style="margin-top:8px">
+        ${['calc','safari','contacts','settings'].map(k => iconHTML(k)).join('')}
+      </div>
+    </div>`;
+
+    content = `<div class="home" style="${wallStyle}">
+      <div class="home-scroll">
+        <div class="home-top">
+          <button class="glass-pill" onclick="ui.locked=true;render()">${SVG.back} Sair</button>
+          <button class="glass-circle" onclick="openApp('settings')">${SVG.menu}</button>
+        </div>
+        ${ui.homePage === 0 ? page0 : page1}
+      </div>
+      <div class="page-dots">
+        <span class="page-dot${ui.homePage === 0 ? ' active' : ''}" onclick="ui.homePage=0;render()"></span>
+        <span class="page-dot${ui.homePage === 1 ? ' active' : ''}" onclick="ui.homePage=1;render()"></span>
+      </div>
+      <div class="dock-wrap">
+        <div class="dock">
+          ${['phone','sms','gal','safari'].map(k => iconHTML(k, true)).join('')}
+        </div>
+      </div>
+    </div>`;
+  } else {
+    const map = {
+      wa: () => renderChatApp('wa'),
+      sms: () => renderChatApp('sms'),
+      ig: () => typeof renderIG === 'function' ? renderIG() : renderSettings(),
+      x: () => typeof renderX === 'function' ? renderX() : renderSettings(),
+      gal: () => typeof renderGal === 'function' ? renderGal() : renderSettings(),
+      contacts: () => typeof renderContacts === 'function' ? renderContacts() : renderSettings(),
+      phone: () => typeof renderPhone === 'function' ? renderPhone() : renderSettings(),
+      mail: () => typeof renderMail === 'function' ? renderMail() : renderSettings(),
+      notes: () => typeof renderNotes === 'function' ? renderNotes() : renderSettings(),
+      cal: () => typeof renderCal === 'function' ? renderCal() : renderSettings(),
+      wallet: () => typeof renderWallet === 'function' ? renderWallet() : renderSettings(),
+      settings: () => typeof renderSettings === 'function' ? renderSettings() : renderCal(),
+      safari: () => typeof renderSafari === 'function' ? renderSafari() : renderSettings(),
+      reminders: () => typeof renderReminders === 'function' ? renderReminders() : renderSettings(),
+      calc: () => typeof renderCalc === 'function' ? renderCalc() : renderSettings()
+    };
+    const fn = map[ui.app] || map.settings;
+    content = fn();
+  }
+
+  const lockHTML = ui.locked ? `<div class="lockscreen" style="${wallStyle}" onclick="ui.locked=false;render()">
+    <div class="lock-top"><div class="lock-date">${fmtDate(wt)}</div><div class="lock-time">${t}</div></div>
+    <div class="lock-notifs">
+      ${u.notifs.slice(0, 3).map(n => {
+        const k = { Mail:'mail', XTrends:'x', Instasnap:'ig', Mensagens:'sms', WhatsChat:'wa' }[n.app] || 'wa';
+        return `<div class="lock-card" onclick="event.stopPropagation();ui.locked=false;${n.target?.app ? `ui.app='${n.target.app}';ui.chatId=${n.target.chatId ? `'${n.target.chatId}'` : 'null'};` : ''}render()">
+          <div class="banner-av-wrap">${avatarHTML(n.title, 'sm')}<div class="banner-app-badge" style="background:${APP_ICONS[k].bg}">${APP_ICONS[k].svg}</div></div>
+          <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n.title)}</b><span style="font-size:10.5px;opacity:.65">${esc(n.time)}</span></div><div style="font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n.body)}</div></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="lock-bottom"><div class="lock-hint">Deslize para cima ou toque para abrir</div><div class="lock-bar"></div></div>
+  </div>` : '';
+
+  const bKey = ui.banner ? ({ Mail:'mail', XTrends:'x', Instasnap:'ig', Mensagens:'sms', WhatsChat:'wa' }[ui.banner.app] || 'wa') : 'wa';
+  const bannerHTML = ui.banner ? `<div class="banner" onclick="${ui.banner.target?.app ? `ui.app='${ui.banner.target.app}';ui.chatId=${ui.banner.target.chatId ? `'${ui.banner.target.chatId}'` : 'null'};` : ''}ui.banner=null;render()">
+    <div class="banner-av-wrap">${avatarHTML(ui.banner.avatarName, 'sm')}<div class="banner-app-badge" style="background:${APP_ICONS[bKey].bg}">${APP_ICONS[bKey].svg}</div></div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ui.banner.title)}</b><span style="font-size:10.5px;opacity:.65">${esc(ui.banner.time)}</span></div>
+      <div style="font-size:12px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ui.banner.body)}</div>
+    </div>
+  </div>` : '';
+
+  phone.innerHTML = `${statusBar}${content}${ui.app ? `<div class="home-indicator" onclick="goHome()"></div>` : ''}${lockHTML}${bannerHTML}${renderModal()}${ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : ''}`;
+}
+
+setInterval(() => {
+  const u = U();
+  if (ui.locked || !u.autoEvents || !STORE.apiKey.trim() || ui.loading || ui.uniLoading) return;
+  const now = Date.now();
+  if (now - (u.lastAutoHookAt || 0) < 180000) return;
+  u.lastAutoHookAt = now; save(true);
+  if (Math.random() < 0.45) triggerParallelReaction('');
+}, 60000);
+
+window.addEventListener('DOMContentLoaded', () => {
+  try { render(); } catch (e) { showFatal(e.message); }
+});
+if (document.readyState !== 'loading') {
+  try { render(); } catch (e) { showFatal(e.message); }
+}
+</script>
+</body>
+</html>
